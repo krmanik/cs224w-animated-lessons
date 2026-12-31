@@ -27,7 +27,17 @@
       <div id="top">
         <button id="menu" class="ib tipb" aria-controls="list" aria-label="Hide the lesson list" data-i="side"></button>
         <h2 id="ttl"></h2>
-        <a id="orig" target="_blank" rel="noopener"></a>
+        <a id="orig" target="_blank" rel="noopener" aria-label="Watch the original YouTube video">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z" />
+            <path fill="#fff" d="m9.6 15.6 6.2-3.6-6.2-3.6z" />
+          </svg>
+        </a>
+        <a id="source" href="https://github.com/krmanik/cs224w-animated-lessons" target="_blank" rel="noopener" aria-label="View project source on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" />
+          </svg>
+        </a>
       </div>
       <div id="box">
         <section id="player" aria-label="Lesson player">
@@ -55,6 +65,7 @@
                 </div>
               </div>
             </div>
+            <p id="cap"></p>
           </div>
           <div id="otop">
             <button id="menu2" class="ib" aria-controls="list" aria-label="Show the lesson list" data-i="side"></button
@@ -179,7 +190,6 @@
               </p>
             </div>
           </div>
-          <p id="cap"></p>
           <p id="turn" hidden>
             <span>Turn your phone sideways for a bigger picture.</span
             ><button id="turnx" class="ib" aria-label="Hide this tip" data-i="x"></button>

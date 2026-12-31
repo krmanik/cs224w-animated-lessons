@@ -328,7 +328,6 @@
     $("toast").hidden = true;
     $("ttl").textContent = $("ttl2").textContent = l.id + "  " + l.title;
     $("orig").href = "https://www.youtube.com/watch?v=" + l.yt;
-    $("orig").textContent = "Original video, " + l.orig;
     $("orig").title = "Based on: " + l.src;
     if (!cache[l.id]) {
       try {

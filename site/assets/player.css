@@ -239,6 +239,22 @@ body.noside main {
   color: var(--soft);
   font-size: 14px;
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+#top a svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+#top #source {
+  color: var(--ink);
+}
+#top #orig {
+  color: #f03;
 }
 #menu {
   border: 2px solid var(--ink);
@@ -252,16 +268,12 @@ body.noside main {
   display: grid;
   place-items: center;
 }
-/* player: picture, bar, captions. --pw is the width of the picture */
+/* player: picture, captions over the picture, and bar. --pw is the width of the picture */
 #player {
   --bh: 112px;
-  --ch: 92px;
-  --pw: max(300px, min(100cqw, (100cqh - var(--bh) - var(--ch)) * 1.7778));
+  --pw: max(300px, min(100cqw, (100cqh - var(--bh)) * 1.7778));
   position: relative;
   width: var(--pw);
-}
-#player.nocap {
-  --ch: 0px;
 }
 #stage {
   position: relative;
@@ -534,17 +546,26 @@ input[type="checkbox"] {
 }
 /* captions */
 #cap {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(92%, 1100px);
+  height: auto;
   margin: 0;
-  height: var(--ch);
-  overflow: hidden;
-  padding: 12px 6px 0;
-  font-size: 19px;
-  line-height: 1.42;
+  padding: 8px 20px 10px;
+  border-radius: 18px;
+  background: #2a2140e6;
+  color: #fff;
+  font-size: clamp(15px, 1.6vw, 21px);
+  line-height: 1.4;
   text-align: center;
   text-wrap: balance;
+  pointer-events: none;
 }
 #cap b {
-  color: #c2410c;
+  color: var(--yellow);
 }
 #cap i {
   font-family: Georgia, serif;
@@ -710,6 +731,9 @@ input[type="checkbox"] {
 .over:not(.nocap) #stage {
   bottom: 96px;
 }
+.over.idle:not(.nocap) #stage {
+  bottom: 0;
+}
 .over:not(.nocap) #cv {
   width: min(100vw, calc((100dvh - 96px) * 1.7778));
 }
@@ -773,7 +797,7 @@ input[type="checkbox"] {
   display: none;
 }
 .over:not(.idle) #cap {
-  bottom: calc(max(14px, var(--sb)) + var(--bh) + 12px);
+  bottom: calc(max(14px, var(--sb)) + var(--bh) + 12px - 96px);
 }
 .over #symbox {
   top: max(14px, var(--st));
@@ -934,7 +958,7 @@ input[type="checkbox"] {
     padding-left: max(16px, var(--sl));
     padding-right: max(16px, var(--sr));
   }
-  #top a {
+  #top #orig {
     display: none;
   }
   #vol input {
@@ -973,18 +997,16 @@ input[type="checkbox"] {
   }
   #player:not(.over) {
     --pw: 100cqw;
-    --ch: auto;
   }
   #player:not(.over) #stage,
   #player:not(.over) #bar {
     border-radius: 0;
   }
   #player:not(.over) #cap {
-    min-height: 8.6em;
-    padding: 16px 18px 6px;
+    max-width: calc(100% - 36px);
+    padding: 8px 16px 10px;
     font-size: 21px;
     line-height: 1.45;
-    overflow: visible;
   }
   #player.nocap:not(.over) #cap {
     display: none;
