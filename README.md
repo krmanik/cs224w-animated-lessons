@@ -32,7 +32,7 @@ That's all. There is nothing to install or build. The [list of lessons](docs/les
 | N, P           | next or previous lesson | C   | captions                     |
 | M              | mute                    | S   | words and symbols            |
 
-**Put it online:** the `site` folder is a plain static website, so any web host can serve it. On GitHub Pages, publish the `main` branch from the root folder. The lessons are then at your Pages address followed by `/site/`.
+**Put it online:** the `dist` folder is a plain static website, so any web host can serve it. The GitHub Actions workflow builds and packs the site, then deploys `dist` to GitHub Pages whenever you push to `main`. In your repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow run shows the published URL.
 
 ## Build
 

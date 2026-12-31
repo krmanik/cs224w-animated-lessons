@@ -146,7 +146,7 @@ export async function page({ q = {}, fsMode = "ok", mem = {}, touch } = {}) {
 if (ids.length) {
   const TT = voiceTimings();
   let pts = 0,
-    X = await page();
+    X = await page({ mem: { voice: "kokoro" } });
   for (const id of ids) {
     X.d.querySelector(`a[data-id="${id}"]`).click();
     await sleep(80);
