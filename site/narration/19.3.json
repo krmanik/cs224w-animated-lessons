@@ -1,0 +1,47 @@
+{
+ "lesson": "19.3",
+ "title": "Design space of GNNs",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  10,
+  13
+ ],
+ "segments": [
+  "You have seen many building blocks in this course: layers, aggregations, skip connections. Now you have a new problem, and you want to build a network. Which blocks do you take? How many layers? Let us not guess. Let us measure.",
+  "Each choice multiplies the number of designs. Two, four, six, or eight layers. Sum, mean, or max. Several ways to skip, and so on. Together, that is about three hundred fifteen thousand designs.",
+  "And there are many tasks. With thirty two tasks, we would need about ten million experiments. Nobody can run all that. So we need a clever way.",
+  "Say we want to know: does batch norm help? The usual way: take one network and one task, and try it with and without. But maybe you were just lucky with this pair.",
+  "The better way: pick many random networks and random tasks. For each one, run it twice, with and without batch norm, and note who wins. Then count the wins. Here, with batch norm wins four times out of five. Now you can trust the answer.",
+  "The researchers did this for many choices, and some answers are clear. Batch norm helps in most cases. Sum is the best aggregation. And the training method Adam is a safe choice.",
+  "But other choices depend on the task: how many layers, which skip connections, and the batch size. There is no single best network for everything.",
+  "So it depends on the task. But maybe similar tasks like similar networks? Here is a neat way to compare tasks. Take a few fixed models, and rank them on each task: who is first, who is second?",
+  "On task A, the ranks are one, two, three, four, five. Task B is almost the same: only two models change places. Task C is very different.",
+  "Now take every pair of models. Do the two tasks agree on who is better? Count the pairs that agree, minus those that do not, divided by all pairs. A and B: nine agree, one does not. That gives zero point eight. A and C: three agree, seven do not. Minus zero point four.",
+  "Now you have a plan for any new task. Run only twelve fixed models. Find the known task that is most similar. And take the network that was best there.",
+  "They tried it on a hard task: which molecules stop the HIV virus? The best earlier score was zero point seven seven one. The best design from a similar task gave zero point seven eight five, a new record at that time. The best design from a very different task: only zero point seven three six.",
+  "All of these experiments were run with a free tool called GraphGym. You can use it for your own tasks, too.",
+  "Three things to remember. Test a choice on many random networks and tasks, not on one. Batch norm, sum, and Adam are good starts, but the depth depends on the task. For a new task, copy from the most similar known task.",
+  "And that was the last lesson of the course. You came from simple dots and lines to networks that help to find new drugs. Well done!"
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

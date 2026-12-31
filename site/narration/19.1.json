@@ -1,0 +1,43 @@
+{
+ "lesson": "19.1",
+ "title": "Pre-training GNNs",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  12
+ ],
+ "segments": [
+  "Nobody plays a concert on the first day. You practice scales for years, and then you learn a new song in a week. Networks can do that too: first practice on a lot of easy data, and then learn the real task from a few examples.",
+  "In science, we often have two problems. Labels are rare. Is this molecule toxic? Each answer costs an experiment. But our network has millions of weights, so it just memorizes.",
+  "And the new molecules look different from the old ones. Then a network can learn the wrong thing. Show it polar bears only on snow, and brown bears only on grass. It looks at the snow, not at the bear! A polar bear on grass, and it fails.",
+  "Here is the plan. Take a huge pile of molecules, and practice on tasks for which we do have data. This phase is called pre training. The network learns the basic rules of chemistry.",
+  "Then take these weights as the starting point, and learn the real task with a few labels. This is called fine tuning. It is much better than starting from random weights. Well, if you do it right.",
+  "The simple way: practice on labels of full molecules. Researchers took more than one thousand such tasks, on about four hundred fifty thousand molecules. The result? Little gain. And sometimes, the network even got worse than without practice! This is called negative transfer.",
+  "Why? It learned something about the full molecule, but nothing solid about the single atoms. We have to practice on both levels: the small parts, and the full graph.",
+  "For the small parts, the network plays two games. They need no labels at all. In game one, we hide some atoms. The network must guess what is missing. To win, it has to understand the rules of chemistry. This is attribute masking.",
+  "In game two, we look at the area close to an atom, and at the ring further out. Do these two pieces belong together, or not? This is context prediction. So atoms with similar surroundings get similar embeddings. That is the word two vec idea again.",
+  "So the full recipe has three steps: practice on the small parts, practice on full graphs, then learn the real task.",
+  "Here are the scores on eight tests with molecules, on average. Fifty is guessing, one hundred is perfect. GIN goes up from sixty seven to seventy four point two. GCN and GraphSAGE gain less: about three points, and two.",
+  "The most powerful network gains the most from practice. It has more room to store what it learned.",
+  "Three things to remember. First practice on a lot of data, then learn the real task from a few labels. Practice on both levels, the small parts and the full graph. And bad practice can even hurt."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

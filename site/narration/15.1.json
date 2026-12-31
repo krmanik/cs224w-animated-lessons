@@ -1,0 +1,36 @@
+{
+ "lesson": "15.1",
+ "title": "Deep generative models for graphs",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  6,
+  7,
+  9
+ ],
+ "segments": [
+  "In the last lecture, people invented a recipe, and hoped that it fits. Now we do it the other way around. Show the computer many real graphs, and let it learn the recipe by itself.",
+  "There are two jobs. The first one is imitation: make new graphs that look like the given ones. The second one has a goal: make a graph that is good at something. For example, a molecule that is likely to work as a medicine.",
+  "We start with the first job. The second comes in lesson fifteen point four.",
+  "Think of all the possible graphs as places on a landscape. Real graphs are common in some places, and rare in others. We do not know this landscape. We only see some samples from it.",
+  "The model needs two skills. One: learn a landscape with hills where the samples are. Two: pick a new point from its own landscape. That is a new graph. The usual trick is to feed random numbers into a network.",
+  "Some models use two separate networks for the two skills. The one we build does both with the same network.",
+  "How do we learn it? With maximum likelihood, the idea from lesson thirteen point four. Take a real graph, and ask the model: how likely is it that you would make this one? We take the logarithm, add this up for all the real graphs, and pick the numbers inside the model that make the total as large as possible.",
+  "A whole graph at once is too much to decide. So we build it in small steps: add a node, add an edge, and so on. The chance of the whole thing is a product of many small chances. Each one is the next step, given everything that was done before.",
+  "For example, three steps with zero point nine, zero point five, and zero point eight. Together: zero point three six. A model that works like this is called auto regressive. Text models write the same way, word after word.",
+  "Three things to remember. Do not invent the recipe. Learn it from real graphs. To learn, make the real graphs as likely as possible. To create, take small steps, where each one depends on all the steps before."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

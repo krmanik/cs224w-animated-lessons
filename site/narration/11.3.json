@@ -1,0 +1,53 @@
+{
+ "lesson": "11.3",
+ "title": "Query2box: reasoning with boxes",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  11,
+  14,
+  16
+ ],
+ "segments": [
+  "A single point cannot hold a group of answers. But a box can. Everything inside the box is an answer. And when two boxes overlap, the overlap is a box again. This idea is called Query to box.",
+  "A box needs only two things. A center, which says where it is, and an offset, which says how far it reaches to each side.",
+  "For example: center four, three, and offset two, one. Then the box goes from two to six, and from two to four. Every single thing, such as a drug, is a box too: a box of size zero.",
+  "Now the question becomes a journey of boxes. Start with the drug. It is a point, a box of size zero. Each relation has a center and an offset too. We add both. So the box moves, and grows. Inside are now all the side effects.",
+  "Add the next relation, and it moves and grows again. The center plus the center, the offset plus the offset. Now the proteins are inside.",
+  "And how do we do the word and? With the overlap. We have two boxes, one from each journey. The new center is an average of the old ones. A small network decides how much each one counts.",
+  "And the new box has to be smaller than both. So we take the smaller offset on each side, and shrink it a little more. Offsets two, three, and three, one give at most two, one.",
+  "In symbols, there are two short lines. The new center is a sum over all the boxes: each old center, times its weight. A small network gives every box a score, and softmax turns the scores into weights that add up to one. So the center always stays between the old ones.",
+  "For the new offset, take the smallest of the old offsets, on each side. Then multiply by a number between zero and one, that comes out of a sigmoid. So the new box can only get smaller, never bigger.",
+  "At the end, we need a score for every thing. The distance has two parts. The outside part is the way to the edge of the box. The inside part is the way from there to the middle. It counts less, because inside is already good. Here alpha is zero point two.",
+  "Take the box from before. The point five, three is inside. It is one away from the middle, so its distance is only zero point two. The point eight, three is outside: two to the edge, and two more to the middle, counted at one fifth. That makes two point four.",
+  "What about the word or? Which drug treats breast cancer, or lung cancer? Two boxes, far apart. One box around both would also catch many wrong things in between.",
+  "So keep them separate. Do every other step first, and leave the or for the very end. Then a thing is measured against each box, and the smallest distance counts.",
+  "Could a smarter map give every or its own box? Only with far too many directions. For a knowledge graph with about fifteen thousand things, it would take about thirteen thousand directions. So keeping the or for the end is the better way.",
+  "Where do all the centers and offsets come from? They are learned. Take a question, and one right answer. Its score should be high, so pull it into the box. Take a wrong answer of the same type. Its score should be low, so push it out.",
+  "The training questions come from the graph itself. Pick an answer, and walk backward to build a question that fits.",
+  "Three things to remember. A question is a box, and everything inside it is an answer. A relation moves and grows the box, and the word and is an overlap. The word or waits until the very end."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

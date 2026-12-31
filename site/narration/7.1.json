@@ -1,0 +1,36 @@
+{
+ "lesson": "7.1",
+ "title": "A general perspective on GNNs",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  6,
+  7,
+  9
+ ],
+ "segments": [
+  "There are many graph neural networks, with many names. They look different, but they are all made with one recipe. The recipe has five choices. Know the five, and you can read any of them.",
+  "Look inside one layer. Two things happen. Choice one is the message. Every neighbor turns its numbers into something to send.",
+  "Choice two is the aggregation. The node squeezes everything it hears into one new set of numbers.",
+  "The famous names, GCN, GraphSAGE, and GAT, differ mostly in these two choices.",
+  "Choice three: how do we connect the layers? The simplest way is to stack them, one after the other.",
+  "Or we add shortcuts, that carry the old numbers around a layer. They are called skip connections. We come back to them in lesson seven point three.",
+  "Choice four may surprise you. The graph you are given does not have to be the graph you compute on. No facts about the nodes? Make some. Too few edges? Add some. Too many? Use only a few of them at a time. This is called graph augmentation.",
+  "Choice five is the goal. What should the network learn to predict? Something about each node. Something about each edge. Or something about the whole graph.",
+  "And where do the right answers come from? From labels that people gave us, or from the graph itself.",
+  "Three things to remember. Inside a layer, there is a message, and then an aggregation. Around the layers, you choose how they connect, and which graph they run on. And you choose the goal: nodes, edges, or whole graphs."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

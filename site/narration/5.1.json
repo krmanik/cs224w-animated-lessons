@@ -1,0 +1,51 @@
+{
+ "lesson": "5.1",
+ "title": "Message passing and node classification",
+ "slide_starts": [
+  0,
+  2,
+  4,
+  7,
+  10,
+  13,
+  16
+ ],
+ "segments": [
+  "Imagine a payment network. A few people are known to be honest. A few are known cheats. And everybody else? Nobody knows.",
+  "Can we guess the missing labels, just by looking at who is connected to whom?",
+  "Here is the problem in general. Some nodes have a label, orange or blue. The gray ones do not. We want to find a label for every gray node.",
+  "This is called semi supervised node classification. Semi, because we know only a few of the answers. It is used to sort documents, to stop spam, and to find fraud.",
+  "Why should the neighbors tell us anything? Because the labels of connected nodes often go together. That is called correlation, and there are two reasons for it.",
+  "One: similar people connect. Runners know other runners. This is called homophily. Birds of a feather flock together.",
+  "Two: connected people become similar. Your friend keeps playing you a song, until you love it too. This is called influence.",
+  "Either way, neighbors carry a hint. If most of your neighbors are cheats, you are probably a cheat too. This is called guilt by association.",
+  "But one bad friend proves nothing!",
+  "True. So we never look at one neighbor alone. We weigh all of them, and we also look at the facts about the node itself.",
+  "So here is the plan, in three steps. It is called collective classification, because all the nodes are labeled together. Step one, the local classifier. Guess every label from the facts of the node alone. No network yet.",
+  "Step two, the relational classifier. Guess again, now looking at the labels of the neighbors.",
+  "Step three, collective inference. Repeat step two, again and again, so the hints travel through the network, until the labels stop changing.",
+  "We make one assumption, to keep things simple. To guess the label of a node, its direct neighbors are enough. Read the bar as: when we know.",
+  "Nodes further away still matter. But they reach you only through your neighbors, step by step, as we repeat. This is called a Markov assumption.",
+  "The next two lessons show three ways to do it.",
+  "Three things to remember. A few labels are known, and we want to guess the rest. Neighbors help, because similar people connect, and connected people become similar. So guess from the facts first, then look at the neighbors, and repeat."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

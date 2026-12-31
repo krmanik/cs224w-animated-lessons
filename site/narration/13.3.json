@@ -1,0 +1,48 @@
+{
+ "lesson": "13.3",
+ "title": "Louvain algorithm",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  7,
+  10,
+  12,
+  14
+ ],
+ "segments": [
+  "Trying every possible grouping would take forever. The Louvain method takes small steps instead, and always the best small step. It finds groups in networks with millions of nodes. It also shows groups inside of groups.",
+  "Louvain repeats two phases. Phase one: every node looks at the groups of its neighbors, and moves to the one that raises the modularity the most. Phase two: each group shrinks into one single node. Then start again with the smaller graph.",
+  "To choose the best move, we need the score of a single group. It is the modularity from the last lesson, written for one group. Take the ends that stay inside the group, as a share of all ends. Subtract the share that chance would give: all the ends of the group, over all ends, squared.",
+  "Our triangle has three edges inside, so six ends inside, and seven ends in total, out of fourteen. Six fourteenths, minus one half squared, is zero point one eight. Two triangles give zero point three six, as before.",
+  "Watch it on our graph. At first, every node is its own group.",
+  "Node one tries its neighbors. Moving to node two gains zero point one. Moving to node three gains a little less, because node three has a higher degree. So it joins node two.",
+  "Then node three tries. It could join its left neighbors, or node four. The left side is better. The same happens on the right. When no move helps any more, phase one is over.",
+  "Where does zero point one come from? This is the gain, when a node that stands alone joins a group. Count its edges into the group, and divide by all the edges, m. That is good. Then subtract what chance would give: all the ends of the group, times the ends of the node.",
+  "Node one joins node two. One edge out of seven is zero point one four. Chance gives two times two times two, over fourteen squared, which is zero point zero four. The gain is zero point one zero.",
+  "If the node already has a group, it must leave it first. So the full gain is: leave the old group, then join the new one. The node moves only if the sum is above zero.",
+  "Phase two. Each group melts into one node. The three edges inside become a loop on the new node, and the edge between the groups stays an edge, with weight one.",
+  "Now phase one starts again, on the smaller graph. Should the two big nodes merge? Then Q would drop from zero point three six to zero. So no. Nothing helps any more, and Louvain stops.",
+  "In a big network, this goes on for a few rounds. Small groups first, then groups of groups. You get a family tree of communities.",
+  "In a phone network with two million people in Belgium, Louvain found the two big language groups, French and Dutch, without ever hearing a word. And it is fast, because each step only looks at the neighbors. The nodes can be visited in any order. That changes the result only a little.",
+  "Three things to remember. In phase one, each node moves to the group that raises Q the most. In phase two, each group shrinks into one node, and then we repeat. It is greedy and fast, and it shows groups inside groups."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

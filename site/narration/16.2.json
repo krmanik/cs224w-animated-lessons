@@ -1,0 +1,38 @@
+{
+ "lesson": "16.2",
+ "title": "Position-aware GNNs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  5,
+  7,
+  10
+ ],
+ "segments": [
+  "You are lost in a city where all the streets look the same. How do you find out where you are? You look for landmarks. The tower is two blocks away, and the station is five. Now you know. Nodes can do the same.",
+  "There are two kinds of labels. Sometimes the label depends on the role: is this node at an end, or in the middle? A normal graph neural network is good at that. Sometimes the label depends on the place: left side, or right side. There, a normal network fails, because both sides look alike.",
+  "Here is a ring. For a normal network, all six nodes look the same.",
+  "Now pick one node as a landmark. We call it an anchor. Each node measures how many steps away it is. F gets zero, A and E get one, B and D get two, and C gets three. Now many of them are different.",
+  "But A and E still have the same number. So pick a second anchor: A. Now every node has a pair of numbers, and all the pairs are different. Together, they work like coordinates on a map.",
+  "In a huge graph, a single anchor is often far away from everybody. Then its number says little. So we also use groups of nodes. The distance to a group is the distance to its nearest member.",
+  "With F and A as one group, F and A get zero, B and E get one, and C and D get two. We take many random groups, some small, some large. A few of them are enough to describe every position well. That is a theorem by Bourgain: the number of groups grows only like a logarithm, squared.",
+  "Now each node has a list: one distance for each anchor set. The simple way: add this list to the features of the node, and use any graph neural network. This works well in practice.",
+  "There is one small catch. The order of the anchor sets is random. If you shuffle them, nothing really changes, but a normal network would be confused. So the position aware network, called PGNN, has special layers that do not care about this order.",
+  "There are other coordinates, too. Newer networks, such as graph transformers, often use eigenvectors of a matrix of the graph.",
+  "Three things to remember. If the label depends on the place, then nodes that look alike must be told apart. Measure the steps to a few random anchors, or groups of anchors. Add these distances to the features of each node."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

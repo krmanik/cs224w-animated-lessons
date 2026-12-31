@@ -1,0 +1,46 @@
+{
+ "lesson": "10.1",
+ "title": "Heterogeneous graphs and relational GCN",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  6,
+  9,
+  11,
+  13
+ ],
+ "segments": [
+  "So far, every edge meant the same thing. The real world is richer. A drug treats a disease. A drug causes a side effect. A protein is linked to a disease. A graph with several kinds of nodes and edges is called heterogeneous.",
+  "Such a graph has four parts. Nodes, and edges, as always. But now every node also has a type, such as drug or disease. And every edge has a relation type, such as treats or causes. The edges also have a direction: the pill treats the disease, not the other way around.",
+  "Do you always need this? Not if the types only say what a node is. Then you can write the type into its features. You need it when nodes talk differently along each kind of edge.",
+  "How do we run a graph neural network on this? A plain GCN has one table of weights for all neighbors. But a drug that treats you, and a drug that harms you, should not send the same message.",
+  "So use a different table for each relation. Blue edges use the blue table, and pink edges use the pink one. This is the relational GCN, called RGCN.",
+  "Here is the formula. It is the one from lesson six, with one more sum. Go through every relation r. For each one, go through the neighbors with that relation, take their average, by dividing by how many there are, and use the table of that relation. Finally, add what the node knew itself, with its own table.",
+  "There is one danger. Say a table is one hundred by one hundred. That is ten thousand numbers. With one hundred relations, it is one million, for a single layer! Rare relations will not have enough data to learn from.",
+  "Fix one: keep only small blocks on the diagonal, and zeros everywhere else. With ten blocks, each table needs only one thousand numbers.",
+  "Fix two: share. Learn ten basic tables, and mix them. Then each relation only learns ten numbers, how much of each basic table it takes.",
+  "Now let us guess a missing edge. First, we need a score. Take the embedding of u, and the embedding of v. Between them sits a table for the relation, W sub r. So the same two nodes get a different score for treats than for causes.",
+  "For the training, we want a high score for the real edge. And we want a low score for a wrong edge, from u to some other node, w. That is a negative edge. Check first that it is not in the graph, or we would punish a true fact.",
+  "What can we do with it? We can label nodes, as before. And we can guess missing edges, of a given kind.",
+  "Take the true edge, and a few wrong ones. To make a wrong one, keep the start and the relation, and pick another end. Give all of them a score. The true edge should win. If it comes second, its rank is two. We often report how frequently the true edge is among the best ten. That is called hits at ten. Another score is one divided by the rank. Here, that is one half.",
+  "Three things to remember. Real graphs have many kinds of nodes and edges. RGCN uses one table of weights for each relation. If that makes too many tables, use small blocks, or share a few basic ones."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

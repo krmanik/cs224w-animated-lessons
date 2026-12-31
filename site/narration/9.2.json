@@ -1,0 +1,46 @@
+{
+ "lesson": "9.2",
+ "title": "Designing the most powerful GNNs",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  6,
+  8,
+  9,
+  11,
+  13
+ ],
+ "segments": [
+  "The average forgets how many there were. The maximum forgets even more. So which way of combining never forgets? The plain sum. Today we build the strongest graph neural network from it.",
+  "Here are the two bags that fooled us before. One yellow and one blue: the sum is one, one. Two yellow and two blue: the sum is two, two. Now they are different!",
+  "It works because every color has its own place. The sum simply counts how many there are of each. From the counts, you can rebuild the whole bag.",
+  "So here is the ranking. The sum sees the most, then the average, and then the maximum.",
+  "Real messages are not neat colors. But there is a theorem. Any function of a bag that loses nothing can be written like this. First change each message with a function, small phi. Think of it as giving each kind of message its own place. Then add them up. Then change the result once more, with big Phi.",
+  "We do not know the best small phi and big Phi. So we let two small neural networks learn them. A network with enough units can come as close as we like. That is called the universal approximation theorem. In practice, one hundred to five hundred units are usually enough.",
+  "Put it into a layer, and you get the graph isomorphism network, called GIN. Add up the numbers of all the neighbors. Add your own numbers, a little stronger, by one plus epsilon. That way, the network can tell yourself from your neighbors. Then a small network, an M L P, mixes it all.",
+  "That is the whole recipe. It is as simple as GCN, with a sum in place of the average.",
+  "With numbers. The three neighbors hold one zero, zero one, and one one. The sum is two, two. Our node holds two and zero. Take epsilon as one half. Then one point five times two is three, and one point five times zero is zero. Together: five, and two. This goes into the small network.",
+  "Does this look familiar? In lesson two point three, we colored graphs. A node takes its own color, and the bag of colors around it, and turns them into a new color.",
+  "GIN does the same, but it learns the coloring. The colors become lists of numbers, so similar neighborhoods can get similar embeddings. And GIN is exactly as strong as that coloring. If the coloring can tell two graphs apart, GIN can too. If not, then no network that passes messages like this can do it.",
+  "For most real graphs, yes. The coloring test tells nearly all of them apart.",
+  "But some simple shapes fool it. A ring of six, and two rings of three: every node has two neighbors, and all the trees look the same. So the network cannot count circles. In lecture sixteen, we make the network even stronger.",
+  "Three things to remember. The sum keeps every count, so nothing is lost. GIN sums the neighbors, adds yourself, and then uses a small network. And no network that only passes messages in this way is stronger."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

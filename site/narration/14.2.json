@@ -1,0 +1,44 @@
+{
+ "lesson": "14.2",
+ "title": "Erdős–Rényi random graphs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  7,
+  10,
+  12
+ ],
+ "segments": [
+  "What is the simplest recipe for a graph? Take some nodes. Then, for every pair, flip a coin. Heads: draw an edge. Tails: no edge. That is all. This model is named after two mathematicians, Erdős and Rényi.",
+  "The recipe has two numbers. n is the number of nodes, and p is the chance of an edge. Run it three times with ten nodes and a chance of one in six, and you get three different graphs. But on average, they behave alike. There is also a sister recipe. It fixes the number of edges instead, and places them at random.",
+  "How many links does a node get? There are n minus one others, and we choose which k of them it is linked to. Those k coins came up heads. All the other coins came up tails.",
+  "With ten nodes and one in six, nineteen percent of the nodes have no link at all, and thirty five percent have one. Then it falls quickly. The average is nine times one sixth: one and a half. This shape is called the binomial distribution.",
+  "Now something surprising. Turn the chance up slowly. At first, there are only tiny pieces. But when the average degree passes one, a giant piece appears, almost at once. It soon holds most of the nodes. So one link per person, on average, is the tipping point.",
+  "Compare it with the chat network from the last lesson. Same number of people, same average degree. The distances are short in both. Good. Both have a giant piece. Good.",
+  "But the clustering is hopeless. In the real network, it is zero point one one. In the coin flip graph, my friends know each other only by pure chance, about eight in a hundred million. It is just the average degree, divided by the number of people. And the degrees are wrong as well: there are no stars, everybody is close to the average.",
+  "Why are the ways so short, even in a random graph? Say everybody has fourteen friends. One step reaches fourteen people. Two steps reach about fourteen times fourteen. That is almost two hundred.",
+  "Each step multiplies by fourteen, as long as you rarely meet somebody twice. This is called expansion. After seven steps, it is already more than a hundred million people.",
+  "So the number of steps grows very slowly, like a logarithm. If the network becomes ten times bigger, you need less than one more step.",
+  "So real networks are not random. Is the model useless? Not at all. It is a ruler. We hold it next to a real network, and see at once what is special. Here, the special thing is the clustering.",
+  "And the simple model teaches us which things come for free. Short distances come for free. Clustering does not. Somebody has to explain it. We try that in the next lesson.",
+  "Three things to remember. Flip a coin for every pair of nodes. That is the whole recipe. When the average degree passes one, a giant piece appears. The distances are short, but the clustering and the stars are missing."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

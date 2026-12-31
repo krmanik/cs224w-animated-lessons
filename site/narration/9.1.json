@@ -1,0 +1,43 @@
+{
+ "lesson": "9.1",
+ "title": "How expressive are GNNs?",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  6,
+  8,
+  10,
+  12
+ ],
+ "segments": [
+  "Two nodes sit in different places in a graph. Can our network tell them apart? Sometimes it can, and sometimes it is blind. Today we find out why. And the answer is surprisingly simple.",
+  "To make it hard, give all the nodes the same features. Then only the shape of the graph can help. We number the nodes for us, but the network does not see the numbers.",
+  "Look at node one, and node five. One has two neighbors, and five has three. So they are different. Node one and node four both have two neighbors. But go one step further: the neighbors of four have one and three, while the neighbors of one have two and three. Different again.",
+  "Now node one and node two. Every step looks the same, however far you go. They sit in mirror places, so the network gives them the same answer.",
+  "Why? Remember how the network works. Every node collects messages from its neighbors, and those from theirs. Unfold that, and you get a tree. This tree is everything the node can ever hear.",
+  "For node one and node two, the two trees have exactly the same shape. So a graph neural network must give both the same embedding. The best network we can hope for gives different trees different embeddings.",
+  "When do different trees get different embeddings? Each step squeezes the messages of the neighbors into one. If two different bags of messages give the same result, something is lost, and it never comes back.",
+  "A function that never gives the same result for two different things is called injective. If every squeeze is injective, the network can tell all different trees apart. So everything depends on one choice: how we aggregate.",
+  "Let us test the famous networks. A bag of messages, where the same one can appear twice, is called a multiset. Write yellow as one zero, and blue as zero one.",
+  "GCN takes the average. One yellow and one blue give one half, one half. Two yellow and two blue? Also one half, one half! The average only knows the share of each color, not how many there are.",
+  "GraphSAGE can take the maximum. For one yellow and one blue, that is one, one. For two and two: one, one again. And for one yellow with many blue: still one, one. The maximum only knows which colors are there.",
+  "So these two are fast and useful, but they are not the most powerful networks. In the next lesson, we build one that never loses anything.",
+  "Three things to remember. A node only hears a tree: its neighbors, their neighbors, and so on. Same tree, same embedding. And different trees should give different ones. But the average and the maximum both lose information on the way."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

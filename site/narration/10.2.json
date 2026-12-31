@@ -1,0 +1,36 @@
+{
+ "lesson": "10.2",
+ "title": "Knowledge graph completion",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9
+ ],
+ "segments": [
+  "Search for a famous writer, and a box appears: born here, wrote these books, won this prize. Behind that box is a knowledge graph. Every fact is an arrow between two things.",
+  "A fact has three parts. A head, a relation, and a tail. We write them as h, r, t. For example: aspirin, treats, headache.",
+  "The things are called entities, and they have types, such as drug or disease. So a knowledge graph is a heterogeneous graph, the kind we met in the last lesson.",
+  "Knowledge graphs work quietly behind many things. Search boxes. Assistants that answer your questions. And research, for example to connect drugs, genes and diseases.",
+  "Some are open to everyone, such as Wikidata, DBpedia, YAGO, and NELL.",
+  "These graphs are huge. Freebase, a famous one, has tens of millions of entities, about thirty eight thousand kinds of relations, and three billion facts. And still, most facts are missing.",
+  "Look at the people in Freebase. For ninety four out of a hundred, nobody wrote down where they were born. For seventy eight out of a hundred, the nationality is missing.",
+  "So the big task is this. You get a head and a relation, and the tail is missing. This writer, genre, and then? The model gives a score to every entity, and the right one should come out on top: science fiction.",
+  "This is called knowledge graph completion. In the next lesson, we see five clever ways to do it.",
+  "Three things to remember. A knowledge graph stores facts as a head, a relation, and a tail. It is huge, but most facts are missing. So the task is: given a head and a relation, find the missing tail."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

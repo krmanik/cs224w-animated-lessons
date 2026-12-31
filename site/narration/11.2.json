@@ -1,0 +1,36 @@
+{
+ "lesson": "11.2",
+ "title": "Answering predictive queries",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  6,
+  9
+ ],
+ "segments": [
+  "We want to answer long questions, even when facts are missing. The trick is to use the arrows from TransE. One relation is one arrow. A longer question is simply several arrows, one after the other.",
+  "Our question again: which proteins are linked to the side effects of this drug? Start at the drug, at the point one, one. Add the arrow for causes: three to the right, and two up. Add the arrow for linked to: two to the right, and one down. We land at six, two.",
+  "The answers should be the proteins close to this point. We never looked at a single side effect, and it does not matter if some edge is missing.",
+  "In symbols: the question q is the starting point, called the anchor, plus the first arrow, plus the second arrow, and so on.",
+  "A longer question only costs one more addition. It does not matter how many things are in the graph.",
+  "Why TransE, and not one of the others? Because TransE is good at chains. Two arrows, one after the other, are again an arrow. TransR, DistMult and ComplEx do not chain so easily. RotatE could do it, too. But adding arrows is the simplest.",
+  "Now a question with an and. Which drugs treat a disease of this gene, and also cause short breath? Two journeys start at two different places. The answer is where they meet: the things that are in both groups.",
+  "But look at the middle of the journey. A gene can be linked to several diseases at once. That is a whole group of points. And with one single point, we cannot describe a group.",
+  "So we need something bigger than a point. In the next lesson, that will be a box.",
+  "Three things to remember. A question is a starting point, plus one arrow for each step. The answers are the things near the place where you land. But groups of things, and the word and, need more than a single point."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

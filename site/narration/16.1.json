@@ -1,0 +1,41 @@
+{
+ "lesson": "16.1",
+ "title": "Limitations of GNNs",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  11
+ ],
+ "segments": [
+  "Imagine the perfect graph neural network. It looks at the area around a node, and never loses any information. Would it solve every problem? Surprisingly, no. Today we find two blind spots.",
+  "A perfect network would follow two rules. One: if two nodes have the same surroundings, they get the same embedding. Two: if the surroundings are different, the embeddings are different. Never mixing two things up like that is called injective.",
+  "Both sound right. And both cause trouble.",
+  "The first rule can be wrong. Look at this street grid. The two orange corners have the same surroundings: two streets, two neighbors, and so on. So even a perfect network gives them the same embedding.",
+  "But they are in different parts of the city! If we want to know where a node is, and not only what it looks like, the network must fail. This is a position task.",
+  "The second rule is hard to reach. We saw in lesson nine that passing messages has a limit. This node sits in a circle of three. This one sits in a circle of four. Different surroundings!",
+  "But unfold what they hear. Everyone has two neighbors, who have two neighbors. The two trees are the same, so the embeddings are the same. The network cannot even count to three.",
+  "There is a tempting fix. Give each node its own number, as a name tag. Then all of them are different. Done?",
+  "No. The tag needs one place per node, so with a million nodes, each tag has a million places. And it does not carry over. On a new graph, node five is somebody else. What the network learned about node five is worthless.",
+  "There are better ways, and we see them next. For the first blind spot: tell each node how far it is from a few landmarks. That is a position aware network. For the second: mark the node we are looking at, so that it recognizes itself when a message comes back. That is an identity aware network.",
+  "And a third question comes at the end: can somebody fool a graph neural network on purpose?",
+  "Three things to remember. If two places have the same surroundings, the network cannot tell them apart. Different circles can give exactly the same tree. Numbering the nodes does not work, so we need smarter fixes."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "lesson": "14.1",
+ "title": "Generative models for graphs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  5,
+  8,
+  10
+ ],
+ "segments": [
+  "Until now, somebody gave us a graph. Today we ask: where do graphs come from? Can we write a recipe that makes new ones, that look just like real ones?",
+  "Why would you want that? To understand: a good recipe explains how a network grows. To predict: what will it look like next year? To simulate: test your ideas on many made up networks. And to spot something odd: a graph that no recipe would make deserves a second look.",
+  "First, we need to know what real graphs look like. We measure four things. Here they are, on a tiny graph.",
+  "One: the degrees. How many nodes have one link, two links, three links? Two: the clustering. How many of my friends know each other? For the node in the middle, one pair out of three. That is one third.",
+  "Three: the pieces. Can you reach everyone? How big is the biggest piece? To find out, start at one node, and spread outward, neighbor by neighbor. That is a breadth first search. Four: the distance. How many steps from one node to another, on average? Here, it is one point three three. The longest distance of all is called the diameter.",
+  "Now a real network. In one month, one hundred eighty million people chatted on MSN Messenger. They made one point three billion links.",
+  "The degrees are very uneven. The average is about fourteen, but most people have only a few contacts, and a few have a lot. The clustering is zero point one one. That is high for such a huge network.",
+  "Ninety nine percent of the people are in one single piece. And any two of them are only about six point six steps apart.",
+  "Six steps, in a network with a hundred and eighty million people! Start from one person. In the first step, you reach ten people. In the second, about eighty more. After five steps, it is over three million. After seven, more than half of everybody.",
+  "So what is typical, and what is special? To know that, we need a recipe to compare with. That is the next lesson.",
+  "Three things to remember. A good recipe explains a network, and can make new ones. We measure four things: the degrees, the clustering, the biggest piece, and the distance. Real networks have uneven degrees, high clustering, and short distances."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

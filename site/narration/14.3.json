@@ -1,0 +1,36 @@
+{
+ "lesson": "14.3",
+ "title": "The small-world model",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9
+ ],
+ "segments": [
+  "Your friends know each other. And still, you are only a few steps away from almost anyone on Earth. How can both be true at the same time? One famous model gives a beautiful answer.",
+  "Look at two extremes. First, a neat ring. Everybody knows the two people on the left, and the two on the right. Neighbors share friends, so the clustering is high: one half. But to reach the other side, you must walk the long way around.",
+  "Second, a random graph. A few random links take you anywhere. But your friends do not know each other. We want the best of both.",
+  "Here is the recipe. Start with the neat ring. Then go through all the edges. With a small chance, p, pick up one end, and drop it on a random node.",
+  "Just a few edges move. Most of the triangles are still there. But now there are shortcuts through the middle.",
+  "How many edges have to move? We tried it on a ring of four hundred nodes. Move only one edge in a hundred. The clustering is still at ninety seven percent of its old value. But the distance has fallen to thirty six percent!",
+  "So there is a wide region with many triangles and short ways, both at once. It takes a lot of disorder to destroy the triangles, but only a little to create shortcuts.",
+  "Real networks sit in this region. Take film actors, linked if they played in the same film. The distance is three point seven steps, and a random graph would have three. Almost the same. But the clustering is zero point seven nine. A random graph would have less than one in a thousand. It is the same story for a power grid, and for the brain of a tiny worm.",
+  "One thing is still missing: the stars. In this model, nobody has a hundred times more friends than the others.",
+  "Three things to remember. A ring has many triangles, but long ways. A random graph is the opposite. Move just a few edges, and you get the best of both: a small world. This explains the clustering, but not the stars."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

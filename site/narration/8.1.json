@@ -1,0 +1,48 @@
+{
+ "lesson": "8.1",
+ "title": "Graph augmentation for GNNs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  5,
+  8,
+  10,
+  12,
+  14
+ ],
+ "segments": [
+  "The graph you are given is almost never perfect for a graph neural network. Maybe it has no facts about the nodes. Maybe it has too few edges, or far too many. So we repair the graph first. This is called graph augmentation.",
+  "Four things can go wrong. One: the nodes have no features, so there is nothing to start from. Two: too few edges, so messages travel slowly. Three: too many edges, and every step becomes expensive. Four: the graph is so big that it does not fit in memory.",
+  "Start with missing features. There are two simple ways to make some. One: give every node the same number, one. That is cheap, and it works for new nodes too. All the nodes look alike, but the network can still learn from the shape of the graph.",
+  "Two: give every node its own name tag, a list with a single one. With six nodes, node five gets this list. Now everybody is different. But the list is as long as the graph is big, and a new node has no tag.",
+  "So the constant fits when new nodes or new graphs will come. The name tags tell the network more, but they only fit one small graph, where nobody new arrives.",
+  "There is another reason to add features. Some things a graph neural network simply cannot see. Is this node in a circle of three, or in a circle of four? In both, everyone has exactly two neighbors, and all neighbors look the same. So the messages are the same, and the network gives the same answer.",
+  "The fix is easy. Count it, and hand it over as a feature. This list has one place for each length, starting from zero. A one in place three says: circle of three. A one in place four says: circle of four.",
+  "You can add any helpful number from lesson two: the degree, the clustering coefficient, or the PageRank.",
+  "Now the edges. If there are too few, add virtual ones. A good choice: connect every node to the neighbors of its neighbors.",
+  "Take three writers, and the papers they wrote. Two writers with a common paper are two steps apart. The matrix A squared finds exactly these pairs. Add them, and you get a direct link: they worked together.",
+  "Another trick is a virtual node. Two nodes may be ten steps apart. A message would need ten layers to get there.",
+  "Now add one new node, and link it to everybody. Suddenly, every pair of nodes is at most two steps apart. It works like a group chat for the whole graph.",
+  "And if there are too many edges? A star with a million fans cannot read a million messages, for every step of training. So pick a few neighbors at random, and listen only to them. In the next step, pick others.",
+  "On average, you hear almost the same as before, but it costs far less. This is called neighbor sampling. It is how graph neural networks run on really big networks.",
+  "Three things to remember. No features? Give every node a constant, a name tag, or something you counted. Too few edges? Add virtual edges, or one node that knows everybody. Too many edges? Listen to a random few."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

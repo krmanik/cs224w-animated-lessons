@@ -1,0 +1,41 @@
+{
+ "lesson": "16.4",
+ "title": "Robustness of GNNs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  7,
+  9,
+  11
+ ],
+ "segments": [
+  "Take a photo of a panda. Change a few dots, so little that no human can see it. And the computer says: this is a gibbon. Image networks can be fooled like that. What about graph neural networks?",
+  "Would anybody do that to a graph? Of course, because there is money in it. Buy fake likes, and a shop recommends your product. Build a farm of web pages that link to each other, and you climb in the search results. Make friends with honest people, and your fake account looks honest.",
+  "There is one target, whose label the attacker wants to change. In a direct attack, the attacker changes the target itself. For example: change its text, add links, or remove some.",
+  "In an indirect attack, the target is not touched. The attacker works through its neighbors: hijack a friend, and change the friend. That is harder, but also harder to notice.",
+  "Let us write down the goal of the attacker. The chance of a new, wrong class should go up. The chance of the old, right class should go down. The difference of the logarithms is called the margin.",
+  "Before the attack: five percent against ninety. The margin is minus two point nine. After it: eighty percent against ten. Now it is plus two point one. Above zero, the attack has worked.",
+  "And there is one condition: change only very little. Otherwise somebody notices.",
+  "Finding the best attack is hard, for two reasons. An edge is there, or it is not. You cannot change it by a tiny bit, so walking downhill step by step does not work. And after each change, the network may be trained again. To test every option, you would have to train it thousands of times.",
+  "So the attackers use clever shortcuts, that give a good answer quickly.",
+  "Researchers tried it on a network of about two thousand eight hundred scientific papers. The network had to guess the topic of each paper. Without an attack, it was right, and very sure. Then they changed just five links of one paper. After that, the network was sure of the wrong topic.",
+  "Random changes did much less harm, and indirect attacks were weaker too. So a plain GCN can withstand noise, but not a clever enemy.",
+  "Three things to remember. Graph neural networks can be fooled by a few clever changes. A direct attack changes the target itself, and an indirect one works through its neighbors. Five links were enough. Random noise does far less harm."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

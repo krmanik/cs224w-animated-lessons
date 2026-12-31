@@ -1,0 +1,53 @@
+{
+ "lesson": "18",
+ "title": "GNNs in computational biology",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  6,
+  9,
+  11,
+  14,
+  16
+ ],
+ "segments": [
+  "Inside your body, thousands of proteins work together, all the time. That is a graph! And when a drug touches one protein, the effect travels through this graph. Today: three medical questions, answered with graph neural networks.",
+  "Why does this fit so well? First, proteins work in teams. Who touches whom, that is a graph. Second, a disease is rarely one broken part. The proteins of one disease often sit close together, like a neighborhood. Third, drugs work through the network too. They hit a few proteins, and the effect spreads.",
+  "Question one. Many older people take more than five drugs at the same time. Each one alone is fine. But together, they can have side effects that nobody expected.",
+  "There are more than thirteen million possible pairs. You cannot test all of them on people. So we build a graph: drugs, proteins, which drug hits which protein, and which proteins work together. Known side effects are links between two drugs, one type of link for each side effect. About one thousand types!",
+  "Now it is link prediction, just like in the lessons on knowledge graphs. The method is called Decagon. An encoder, a graph neural network with its own weights for each type of link, gives each drug an embedding. A decoder takes two drugs and one side effect, and gives a probability.",
+  "For example: how likely is it that these two drugs together damage the muscles? The model learned from data before 2012. Several of its predictions were confirmed by doctors later.",
+  "Question two. A patient has fever, a rash, and weak muscles. Which disease is it?",
+  "Doctors have a large map of symptoms, where related symptoms are linked. One patient is a handful of nodes on this map: a small part of a graph, a subgraph. The task is to give this subgraph a label, the disease.",
+  "That is new for us. We had nodes, edges, and full graphs. A subgraph is in between. And its nodes can even lie far apart.",
+  "How do you describe such a group of nodes? The method SubGNN asks three questions. Where is it on the map? Who is around it? And what shape does it have?",
+  "For each question, it sends messages from other small pieces of the graph, and the more similar a piece is, the louder its message. The three answers together are the embedding.",
+  "Question three. A new disease appears. Making a new drug takes years. But maybe a drug that we already have can help. Which one?",
+  "The problem: for a new disease, we have almost no examples. So the network must learn how to learn. It practices on many small tasks, each with only a few examples. Then, when the new task arrives, a few examples are enough. The method is called G Meta.",
+  "And it looks only at the small area around each node. That works, because far away nodes hardly matter.",
+  "Scientists did this for Covid nineteen. They used the network of human proteins, and ranked the known drugs by computer. Then they tested nine hundred eighteen of them in the lab. Seventy seven worked, at least a little.",
+  "The surprise: seventy six of these seventy seven do not even touch the proteins that the virus attacks. They seem to help through the network! A method that looks at one protein at a time would never have found them. These were tests on cells, not on patients. But they show where to look.",
+  "Three things to remember. Proteins, drugs and diseases form one large graph. A side effect is a link between two drugs, and a patient is a subgraph of symptoms. Learning on many small tasks helps when a disease is new."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

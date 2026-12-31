@@ -1,0 +1,45 @@
+{
+ "lesson": "19.2",
+ "title": "Hyperbolic graph embeddings",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  6,
+  8,
+  11,
+  13
+ ],
+ "segments": [
+  "Draw your family tree on paper. You, two parents, four grandparents, eight great grandparents. After ten steps back, there are one thousand twenty four people in one row. No paper is wide enough! What we need is a different kind of space.",
+  "So far, our embeddings lived in normal, flat space. How much room is there at distance ten from the middle? A circle with radius ten is about sixty three units long. But a tree has one thousand twenty four nodes at step ten. If each needs one unit, they do not fit.",
+  "So in flat space, different branches get squeezed together, and the embedding gives wrong distances. And many graphs look like trees: companies, families, animals, and the way a disease spreads.",
+  "Now the new space. It is called hyperbolic space, and it has much more room near the edge. We can draw it as a disk, called the Poincaré disk.",
+  "Put the root in the middle, then the children, and their children. Things near the edge look tiny. But that is only the picture. In the true space, all these links have exactly the same length!",
+  "It is like a world map: Greenland looks huge on it, but it is not. Here it is the other way round. The edge looks small, but the space there is endless. So the shortest way between two points bends toward the middle. It is called a geodesic.",
+  "We can calculate it. r is the distance from the middle in the picture. Zero is the middle, and one is the edge. d is the true distance.",
+  "Halfway to the edge, r is one half, and the true distance is one point one. At zero point nine, it is two point nine four. At zero point nine nine, it is five point two nine. The closer to the edge, the faster it grows. You never arrive.",
+  "How do we run a neural network in there? You cannot simply add or average in a curved space. But there is a trick. On a small spot, a curved world looks flat, like the ground under your feet.",
+  "Step one: the log map moves the points onto a flat sheet that touches the curved space. Step two: on the flat sheet, do the normal things: weights, average, activation. Step three: the exp map moves the result back into the curved space.",
+  "That is a hyperbolic graph neural network, one layer. Inside the computer, the same space is often stored in another form, the hyperboloid. It looks like a bowl, and the numbers behave better there.",
+  "How curved should the space be? If it is almost flat, there is not enough room for the tree. If it is curved too much, the training becomes unstable. Somewhere in between is best. So we let the network learn the curvature by itself, one value for each layer.",
+  "And if your graph is not like a tree? A grid fits well into flat space, and graphs with many large circles fit onto a ball. You can measure how close a graph is to a tree. The number is called delta, and zero means: it is a tree.",
+  "Three things to remember. A tree grows too fast for flat space. Hyperbolic space has endless room near the edge. To compute there, go to a flat sheet, do the math, and come back."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

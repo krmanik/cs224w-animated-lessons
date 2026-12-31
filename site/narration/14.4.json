@@ -1,0 +1,43 @@
+{
+ "lesson": "14.4",
+ "title": "Kronecker graph model",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  7,
+  8,
+  10,
+  12
+ ],
+ "segments": [
+  "Look at a fern. Each leaf looks like a small copy of the whole plant. Many networks are like that too. A department looks like a small company, and a company like a small economy. We can use this to grow huge networks from a tiny pattern.",
+  "Start with a tiny graph, as a table: three nodes. A filled cell means an edge.",
+  "Now replace every filled cell by a copy of the whole table, and every empty cell by an empty block. Three nodes become nine. Do it again, and nine become eighty one. Look: the same pattern, at every size.",
+  "This operation is called the Kronecker product. A few numbers in the first table decide everything.",
+  "A copy in every cell is too perfect. Real networks are messy. So we put chances into the table, instead of zeros and ones.",
+  "Start with this small table of two by two. Take the product with itself. The first cell is zero point five times the whole table: zero point two five, zero point one, zero point zero five, and zero point one five. And so on, for the other three cells.",
+  "Now each number is the chance of an edge. Flip one coin for each cell, and you have your graph.",
+  "In symbols: theta one is the small start table. The circle with the cross is the Kronecker product: one full copy for every cell. Theta two is the result, and you can multiply again, as often as you like. Two nodes become four, eight, sixteen. After thirty steps, it is more than a billion.",
+  "But flipping a coin for every cell takes too long for huge graphs. There is a trick: drop the edges one by one.",
+  "Take the big table, and split it into four quarters. Choose one of them at random, using the numbers of the small table. Split that quarter again, and choose again. Go on, until one single cell is left. That is your edge. If the cell is already taken, simply try again. Then drop the next one.",
+  "Yes, surprisingly well. You can fit the four numbers of the small table to a real network. Then the grown graph has uneven degrees, with a few stars and many small nodes, and short distances, much like the real one.",
+  "Look at a typical result. The first number is almost one, and the last one is small. That means: a dense core, and a loose edge around it. Many real networks are built that way.",
+  "Three things to remember. In many networks, the part looks like the whole. The Kronecker product puts a copy of a tiny table into every cell, again and again. Just four numbers can grow a huge network that looks real."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

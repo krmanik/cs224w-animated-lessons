@@ -1,0 +1,41 @@
+{
+ "lesson": "13.4",
+ "title": "Detecting overlapping communities",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  11
+ ],
+ "segments": [
+  "Think about your own friends. Some are from school, some from work, some from your sports team. You are in all of these groups at once. So real communities overlap. But Louvain puts each node in just one group. We need something else.",
+  "The idea is a little backward. First, imagine a machine that builds a graph from groups. On top are the communities, and below are the people. A line means: this person is a member.",
+  "Each community has a chance. If two people share it, they become friends with that chance. If two people share two communities, they get two chances. With thirty percent and forty percent, the chance that at least one works is fifty eight percent. So people who share more groups are linked more often. This machine is called the affiliation graph model. It can also make separate groups, or groups inside groups.",
+  "Membership is not only yes or no. You may be at the heart of one group, and at the edge of another. So we give each person a list of numbers, called F. One number per community. Zero means: not a member. A bigger number means: a stronger one.",
+  "Look at these three people. The first one is strong in community two. The second one is mostly in community four. The third one is very strong in community two.",
+  "How likely is a link between two people? First take the dot product: multiply their numbers, group by group, and add. It is large when they share strong groups. Then e to the minus that number shrinks toward zero. One minus it is a chance, between zero and one.",
+  "Ana and Ben share only a little: the product is zero point one six, so the chance is fifteen percent. Ana and Cal: two point one six, and eighty eight percent. Ben and Cal share nothing, so zero. In practice, such pairs still get a tiny chance, because strangers do meet sometimes.",
+  "Now comes the turn. In real life, we see the graph, but not the groups. So we ask: which memberships would most likely produce exactly this graph? This is called maximum likelihood.",
+  "Start with random numbers, and improve them, step by step. If two people are linked, they should share more. If they are not linked, they should share less. In the end, the strong numbers show the groups. This method is called BigCLAM.",
+  "In symbols, there are two parts. For all pairs with an edge, the chance of a link should be high. For all pairs without an edge, the product should be small, so we subtract it. We make the whole thing as large as possible, by walking uphill.",
+  "One trick makes it fast. Most pairs have no edge, and that would be a huge sum. But it is the sum over everybody, minus the few neighbors, minus yourself. The sum over everybody we compute once, and keep up to date.",
+  "Three things to remember. Real groups overlap, so give everyone a strength for each group. The more two people share, the more likely they are linked. Then find the strengths that best explain the graph that you see."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

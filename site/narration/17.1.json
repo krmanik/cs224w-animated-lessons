@@ -1,0 +1,37 @@
+{
+ "lesson": "17.1",
+ "title": "Scaling up GNNs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  6,
+  8,
+  9
+ ],
+ "segments": [
+  "Our graphs had six nodes, or ten. A real shop has hundreds of millions of customers. A social network has billions of people. How do we train a network on that? It does not even fit into the computer.",
+  "Some examples. Online shops: up to a billion users, and up to a billion products. Social networks: up to three billion people. Research papers: about one hundred twenty million, with as many authors. In general, we talk about ten million to ten billion nodes, and even more edges.",
+  "Normal deep learning has a trick for large data. The error is an average over all examples. But we do not need all of them for each step.",
+  "Take a small random batch, only B examples. Compute the error of each one, and average them. Then improve the weights a little, and take the next batch. Each step is small and fast, even if the data is huge.",
+  "Let us try the same with a graph. We pick a few random nodes as our batch.",
+  "But look: the picked nodes are not connected to each other. Their neighbors stayed behind. And a graph neural network lives from its neighbors! Without them, there are no messages. So random batches do not work here.",
+  "Then take the full graph in each step? For a small graph, that is what everybody does. But the fast chip, the GPU, has only about ten to twenty gigabytes of memory. A normal processor can have a thousand gigabytes or more, but it is much too slow.",
+  "And the graph needs a lot. One hundred eighty million nodes, with one hundred numbers each: that alone is seventy two gigabytes.",
+  "There are three ways out, one for each of the next lessons. Neighbor sampling: for each node, take only a few of its neighbors. Cluster GCN: cut the graph into groups, and load one group after the other. Simplified GCN: do all the neighbor work once, before the training starts.",
+  "Three things to remember. Real graphs have up to billions of nodes, and do not fit on a fast chip. Random batches fail, because the neighbors are missing. There are three ways out: sample neighbors, load groups, or do the work ahead."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

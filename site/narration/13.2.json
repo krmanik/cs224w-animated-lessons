@@ -1,0 +1,43 @@
+{
+ "lesson": "13.2",
+ "title": "Network communities and modularity",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  6,
+  8,
+  10,
+  12
+ ],
+ "segments": [
+  "Anybody can draw circles around some nodes and call them groups. But which grouping is a good one? We need a score. It is called modularity, and it asks one simple question: are there more edges inside the groups than you would expect by chance?",
+  "Chance means: mix all the connections, but every node keeps its degree. Imagine that each node holds as many loose ends as it has edges. Here there are seven edges, so there are fourteen ends. Now join the ends at random. Two nodes may even be joined twice. That is a multigraph.",
+  "A node with many ends gets many connections, also by chance. So we expect an edge between two popular nodes more often than between two quiet ones.",
+  "Here is the number we expect between two nodes. Node i has k i ends. Each one lands on node j with a chance of k j, out of all the ends, two times m.",
+  "In our graph, the two middle nodes have degree three. Three times three, divided by fourteen, is zero point six four. Two corner nodes: two times two over fourteen, zero point two nine.",
+  "Is that fair? Yes. Add up the expected numbers over all the pairs, and you get exactly as many edges as in the real graph. Here, that is seven.",
+  "Now the score. Go through all pairs of nodes in the same group. Is there really an edge? One or zero. Subtract what we expected by chance. Finally, divide by the number of all ends, so that big and small graphs can be compared.",
+  "So Q is the share of edges inside the groups, minus the share that chance would give.",
+  "Try three groupings on our graph. The two triangles: Q is zero point three six. Good groups. Everybody in one single group: exactly zero. That is no better than chance. And a silly mix, one here and one there: minus zero point two two. Worse than chance.",
+  "Q lies between minus one and one. Values from about zero point three to zero point seven mean that the graph really has groups.",
+  "Now we can turn the question around. Finding good groups means: find the grouping with the highest Q. The score even tells us how many groups there are. We do not have to say it in advance.",
+  "But trying every grouping would take forever. In the next lesson, a fast method finds very good ones.",
+  "Three things to remember. Good groups have more edges inside than chance would give. Chance means: mix the edges, but keep every degree. The modularity, Q, measures it, and higher is better."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

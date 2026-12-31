@@ -1,0 +1,48 @@
+{
+ "lesson": "4.3",
+ "title": "Random walk with restarts",
+ "slide_starts": [
+  0,
+  2,
+  5,
+  9,
+  13,
+  15
+ ],
+ "segments": [
+  "You just bought a cup. What should the shop show you next?",
+  "PageRank tells us what is popular with everyone. But we want what is close to this cup. One small change is enough.",
+  "Draw the shop as a graph. Things on top, people below, and an edge for every purchase. Our cup is Q.",
+  "Two people bought the cup. Both of them also bought the music. So the music feels very close to the cup. The film is further away, and the book is even further.",
+  "We need a score that sees this. It should like short ways, and it should like many ways.",
+  "Remember the random surfer, who sometimes jumps. The trick is to change where the surfer may land.",
+  "In normal PageRank, on any node at all. That measures who is important overall.",
+  "In personalized PageRank, only on a chosen set of nodes, called S. That measures who is close to the set.",
+  "And if the set is one single node, the surfer always jumps back to it. This is called a random walk with restarts.",
+  "The nicest part: you do not need any big matrix. Just walk, and count.",
+  "Start at the cup. Hop to a random person who bought it. Then hop to a random thing that this person bought. Add one to its count.",
+  "Half of the time, go back to the cup, and start again. Otherwise, walk on from where you are.",
+  "After thousands of hops, look at the counts. The cup and the music are far ahead. The film gets about six percent, and the book about one. So we recommend the music.",
+  "Why does this one score work so well? It counts many ways, not only the shortest. It counts direct ways and roundabout ways. And it splits the score at busy nodes, so a node that links to everything does not win by itself.",
+  "Pinterest used this kind of walk to recommend pins to its users.",
+  "Three things to remember. PageRank jumps anywhere, so it finds what is important. Jump only to a chosen set, or to one node, and it finds what is close. In practice, just walk, restart often, and count the visits."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

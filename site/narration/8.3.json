@@ -1,0 +1,46 @@
+{
+ "lesson": "8.3",
+ "title": "Setting up GNN prediction tasks",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  11,
+  13
+ ],
+ "segments": [
+  "A student who has seen the exam questions gets full marks, and has learned nothing. Models can cheat in the same way. So we split our data. With graphs, that is harder than it sounds.",
+  "We make three piles. The training set is for learning. The validation set is for choosing settings, such as the number of layers. The test set is for the final exam. Nobody touches it before the end.",
+  "A single split can be lucky, so we often repeat it with several random splits, and report the average.",
+  "With photos, splitting is easy. Every photo stands alone. Photo five knows nothing about photo one.",
+  "But nodes talk to each other. If node five is in the test set, and node one is in the training set, messages still flow between them. The exam leaks into the lesson! There are two honest ways to deal with it.",
+  "Way one. Everybody sees the whole graph, and we split only the labels. We train on the labels of nodes one and two, we choose settings on three and four, and we test on five and six.",
+  "This is called the transductive setting. It fits when there is one graph, and it is known from the start, such as one big social network. It works for questions about nodes and edges, but not about whole graphs.",
+  "Way two. Cut the edges between the piles. Now there are three separate graphs, and no message can leak.",
+  "This is called the inductive setting. It is harder, because the model must work on a graph it has never seen. That is exactly what we want for molecules, where each one is its own graph.",
+  "Predicting missing links is the trickiest case. The answers are the edges, and the messages also need edges.",
+  "So give each edge a job. Message edges carry messages. Supervision edges are hidden from the network, and it has to guess them. If the network could see an edge that it should guess, that would be cheating.",
+  "In one graph, we sort the edges into four kinds, and use them stage by stage. In training, the message edges are used to guess the supervision edges. In validation, the network may use both of those, to guess the validation edges. And in the test, it uses all three, to guess the test edges.",
+  "At each stage we use everything that is already known, and nothing more. Just like in real life, where the network grows, and you guess what comes next.",
+  "Three things to remember. Keep the test set locked away until the end. If everyone shares one graph, and only the labels are hidden, it is transductive. If the test comes on a new graph, it is inductive. And for link prediction, never show the network an edge that you want it to guess."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lesson": "16.3",
+ "title": "Identity-aware GNNs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  5,
+  7,
+  9
+ ],
+ "segments": [
+  "You send a letter around the world. After three stops, it lands in your own mailbox. If your name is on it, you know at once: I am part of a circle. Without a name, you would never notice. This is the whole trick of today.",
+  "Normal networks are blind on three levels. For nodes: a circle of three, or of four, looks the same. For edges: two possible links can look the same, although one is closer. And for whole graphs: one ring of six, or two rings of three. All the same to them.",
+  "The fix is simple. Give a color to the one node whose embedding we want. All others stay plain. This works on any graph, and for new nodes too, because the color only means: this is me.",
+  "Now unfold what the node hears. In the circle of three, the color comes back after three steps. In the circle of four, after three steps, there is no color. The two trees are different now, so the embeddings are different.",
+  "For a link, color one end, and look at the embedding of the other one. For a full graph, do it for every node in turn, and combine the results.",
+  "Inside the network, one thing changes. Plain nodes use one set of weights for their messages. The colored node uses another set. So its messages sound different, and the difference travels along.",
+  "This is called an identity aware network, or ID GNN. You can add this to GCN, to GraphSAGE, and to all the others. And it can see more than any normal network that passes messages.",
+  "There is an even simpler version. What the color really gives us is counts: how often do I come back to myself, after zero, one, two, or three steps?",
+  "In a circle of three: one, zero, two, two. In a circle of four: one, zero, two, zero. The last number is different. So just compute these counts, and add them to the features. No new network needed. This is called ID GNN fast.",
+  "Three things to remember. Color the node that you look at, so it knows when a message comes back. Then the network can tell circles of different length apart. The quick version: count the walks that return, and add them as features."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

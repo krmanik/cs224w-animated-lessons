@@ -1,0 +1,42 @@
+{
+ "lesson": "15.4",
+ "title": "Applications of deep graph generation",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  7,
+  8,
+  10,
+  11
+ ],
+ "segments": [
+  "Imitating is nice. But often we want something better than what we have. Can a network invent a molecule that dissolves well, that is safe, and that could become a medicine?",
+  "The generated molecules should have three properties. High scores: good at what we want. Valid: they must follow the rules of chemistry. An atom has only so many bonds. And realistic: they should look like molecules that people have really made.",
+  "The trouble is the score. There is no simple formula for \"is a good medicine\". It depends on physics and biology. We can hand in a molecule, and get a score back. That is all. It is a black box.",
+  "This is like training a dog. You cannot explain. But you can give a reward, right after it did something good. In machine learning, this is called reinforcement learning.",
+  "The model GCPN builds a molecule step by step. First, put a few new pieces next to it, such as a carbon, or a nitrogen. A graph neural network looks at everything, and gives each atom an embedding. From two embeddings, it decides which bond to add.",
+  "Then a checker looks at the rules of chemistry. Is the new bond allowed? If not, it is taken back. Then comes the reward, and the next step.",
+  "GraphRNN guesses the next edge from its memory. GCPN looks at the whole graph each time. That sees more, but it also takes longer.",
+  "What does it get rewarded for? A small reward for every step that follows the rules. And a big reward at the end, if the finished molecule has the property that we want. The model learns to choose the steps that bring the most reward in total.",
+  "Learning by reward alone would take forever, because random molecules are almost always useless. So first, the model copies. It watches how real molecules are built, and imitates each step. That is ordinary supervised learning.",
+  "Only then does it explore on its own, with rewards. That stage is called policy gradient. It keeps what it learned, and slowly gets better than its examples.",
+  "Two things came out of it. It can design new molecules from zero, with very high scores. And it can repair: take a molecule that people already know, change it in a few steps, and make it dissolve better, for example. That is very close to how a chemist works.",
+  "Three things to remember. When there is no formula for the goal, learn from rewards. GCPN adds a piece, looks with a graph neural network, chooses a bond, and checks it. First it copies real molecules, and then it explores."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

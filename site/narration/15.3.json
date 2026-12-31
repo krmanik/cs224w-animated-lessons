@@ -1,0 +1,41 @@
+{
+ "lesson": "15.3",
+ "title": "Scaling up and evaluating graph generation",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  6,
+  8,
+  10,
+  11
+ ],
+ "segments": [
+  "GraphRNN asks a question for every pair of nodes. A new node could link to any node before it. With a thousand nodes, that is almost half a million questions. Today we make it faster. Then we ask: are the graphs any good?",
+  "The trick is the order of the nodes. In a random order, the last node may link to the very first one. So the model must remember everybody.",
+  "Now use a breadth first order. Start with one node, then take all its neighbors, then their neighbors. Like a ripple in water.",
+  "Here is the gain. If node four is not linked to node one, then all the neighbors of node one have already been here. So node five, and all the later ones, will not be linked to node one either. We can forget node one!",
+  "So a new node only has to look back a few steps. In the table, the answers can only sit in a narrow band. Everything else is surely zero, so we do not even ask.",
+  "And there is a second gain. Five nodes can be put in one hundred twenty different orders. The model would have to learn them all. With the breadth first rule, only a few orders are left.",
+  "Now we have a pile of real graphs, and a pile of generated ones. Are they alike? We could look at them. That helps, but it is not a measure. And we cannot match graph with graph, since they are all different.",
+  "So we compare numbers that describe them: the degrees, the clustering, and the counts of small patterns.",
+  "Each of these gives a shape, such as the share of nodes with one, two, or three links. To compare two shapes, imagine that they are piles of earth. How much work is it, to move the earth of the first pile, until it looks like the second one? This is the earth mover distance. Little work means: very similar.",
+  "Then we need to compare not two graphs, but two whole piles of graphs. For that, there is a second measure, called M M D. It asks: are the graphs of the two piles as close to each other, as they are within their own pile?",
+  "Here are the results for the clustering, on one kind of graph. Smaller is better. The coin flip model: one point two four. The Kronecker model: one point six seven. And GraphRNN: zero point zero zero two. The learned recipe wins by a very wide margin.",
+  "Three things to remember. Order the nodes breadth first, then only the last few matter. Judge the graphs by their degrees, their clustering, and their small patterns. The learned recipe comes far closer to real graphs than the old ones."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

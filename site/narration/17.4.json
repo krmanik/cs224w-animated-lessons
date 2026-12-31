@@ -1,0 +1,45 @@
+{
+ "lesson": "17.4",
+ "title": "Scaling up by simplifying GNNs",
+ "slide_starts": [
+  0,
+  1,
+  4,
+  6,
+  9,
+  11,
+  13
+ ],
+ "segments": [
+  "A good cook cuts all the vegetables in the morning. When the guests come, everything goes fast. Can a graph neural network do that too? Yes, if we take out one small part.",
+  "Here is one layer of a GCN, for all nodes at once. We know it from lesson six, in matrix form.",
+  "H k holds the embeddings that we have now. A hat averages: each node takes the average of itself and its neighbors. W are the learned weights. And ReLU sets negative numbers to zero.",
+  "This last part is the special one. What if we just leave it out?",
+  "Without ReLU, the layers simply stack up. All the averaging comes together on one side: average, and average again, once for each layer. All the weights come together on the other side, and many weight matrices multiplied are just one weight matrix.",
+  "Now look at this part. There is nothing to learn in it! So we can compute it once, before the training starts, and save it. We call the result X bar.",
+  "Let us do it by hand. Three nodes in a row have the values six, zero, and zero.",
+  "Round one: everyone takes the average of itself and its neighbors. The first node: six and zero, average three. The middle: six, zero, and zero, average two. The last: zero.",
+  "Round two: three and two give two point five. Three, two, and zero give one point six seven. Two and zero give one. The value spreads out, and no learning was needed.",
+  "After that, the training is very easy. X bar v is a normal list of numbers for the node v, and its neighbors are already inside. Multiply it by the weights, and you have the embedding.",
+  "No neighbors to load, no trees. Every node stands on its own. So we can take small random batches again, like in normal deep learning. That is extremely fast.",
+  "Is it too good to be true? Something is lost. Without ReLU, the network can express less. Some patterns, it just cannot learn. But surprisingly, it works very well on many tasks, almost as well as the full GCN.",
+  "Why? Because of homophily: friends are often alike. The averaging makes connected nodes similar, so they get the same label. And in many graphs, that is exactly right.",
+  "Three things to remember. Leave out ReLU, and all the averaging can be done ahead. Then each node stands on its own, and the training is very fast. It can learn less, but it works well where neighbors are alike."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

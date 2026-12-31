@@ -1,0 +1,42 @@
+{
+ "lesson": "6.1",
+ "title": "Introduction to graph neural networks",
+ "slide_starts": [
+  0,
+  2,
+  5,
+  8,
+  9,
+  12
+ ],
+ "segments": [
+  "So far, our embeddings lived in a table, one column per node. Today that changes. Instead of looking the numbers up, we work them out, with a network that reads the graph.",
+  "These are graph neural networks, the heart of this course.",
+  "Why is a table not enough? Three reasons. One: it grows with the graph. A million nodes need a million columns, and the nodes share nothing. With a hundred numbers per node, that is a hundred million numbers to learn.",
+  "Two: new nodes. Somebody joins tomorrow, and has no column. You must train again.",
+  "Three: it ignores the facts. Age, text, or atom type: the table never looks at them.",
+  "Here is the new idea. The encoder is no longer a table. It is a network with several layers. The graph goes in, and every layer does a small calculation, guided by the edges.",
+  "At the end, every node has its embedding. It was calculated, not looked up.",
+  "So a new node is no problem. Run the same network, and its embedding comes out too.",
+  "With these embeddings, one network can do many jobs. Label a node. Predict a missing link. Find groups of nodes. Or compare whole graphs.",
+  "Why did we need something new? Normal networks were built for tidy data. A photo is a grid. Every pixel has a fixed place, and a neighbor on each side.",
+  "A graph has no fixed size, no first node, and no left or right. One node has two neighbors, another has two thousand.",
+  "So we need a network that works on any graph, in any order. In the next lesson, we refresh the basics of neural networks. Then we build one for graphs.",
+  "Three things to remember. A table grows with the graph, cannot handle new nodes, and ignores the facts. A graph neural network works the embedding out, layer by layer. And it has to work on any graph, in any order."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lesson": "12.2",
+ "title": "Neural subgraph matching",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  6,
+  8,
+  10,
+  12
+ ],
+ "segments": [
+  "Here is a small graph. Does it hide somewhere inside the big one? We know that checking every possibility is painfully slow. So let us train a neural network to answer in one look.",
+  "We make the question smaller. Pick one node of the small graph, the anchor. Pick one node of the big graph. Could these two be the same node?",
+  "For that, we only need the area around the node, a few steps out. So the question is: does the area around the first one fit inside the area around the second one? If it fits somewhere, we have found our small graph, and we also know where.",
+  "Now the clever part. A graph neural network turns each area into a point. But not anywhere! We ask for this rule: if a graph is inside another, its point lies to the lower left. Smaller in every number.",
+  "The query sits at one, two, and the target at three, three. One is less than three, and two is less than three. So it fits inside. Another query sits at two, four. Four is more than three, so the rule is broken. It cannot be inside.",
+  "Why does such a space make sense? Because \"inside\" behaves just like \"smaller\". If one graph is inside a second, and the second is inside a third, then the first is inside the third. If two graphs are inside each other, they are the same. And a single node is inside every graph. It sits in the corner, at zero.",
+  "To train the network, we need a number that says how badly the rule is broken. For every place in the list, take the query minus the target. If this is negative, fine, count zero. Only a positive number is a problem. Square it, and add up all the places.",
+  "One, two against three, three: nothing is broken, so E is zero. Two, four against three, three: four minus three is one, squared is one. So E is one.",
+  "Where do the examples come from? We can make as many as we like. For a yes, cut a piece out of the big graph. Start at a node, walk outward for a few steps, and take only some of the neighbors each time. It fits, because it came from there. Then E should be zero.",
+  "For a no, spoil the piece: add a wrong edge, or a wrong node. Now it does not fit, and E should be large, at least as large as a margin. Once it is large enough, we leave it alone, so the points do not run away forever.",
+  "Once trained, it is quick. Turn all the areas of the big graph into points, once. Then turn the small graph into a point. Compare the numbers. If the violation is below a small limit, the answer is yes.",
+  "It is a guess, not a proof. The network can be wrong now and then. But it turns a very hard search into a simple comparison.",
+  "Three things to remember. Look at the area around one node, not at the whole graph. Teach the network that smaller graphs get smaller numbers, in every place. Then a very hard search becomes a quick comparison."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

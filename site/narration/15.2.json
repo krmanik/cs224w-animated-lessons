@@ -1,0 +1,45 @@
+{
+ "lesson": "15.2",
+ "title": "GraphRNN: generating realistic graphs",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  6,
+  8,
+  10,
+  13
+ ],
+ "segments": [
+  "A text model writes a story word by word. GraphRNN does the same with a graph. It adds one node after the other, and for each new node it decides: who are you connected to?",
+  "Give the nodes an order, and the graph becomes a list of steps. The outer list adds the nodes: one, two, three, and so on. For each new node, there is an inner list. It has one yes or no for each node that is already there.",
+  "Node two: linked to one, yes. Node three: linked to one, yes. To two, no. Node four: to one, no. To two, yes. To three, yes. Read all the lists together, and you have the adjacency matrix, row by row.",
+  "To make a list, we need a network with a memory: a recurrent network, or RNN. At each step, it takes the new input, and its old memory, mixes and bends them, and gets the new memory. The same tables of numbers are used at every step.",
+  "From the memory, it makes its output. And that output becomes the next input.",
+  "How does a list begin and end? With two special signs. A start sign is the first input. And an end sign says: this list is complete. Better memories have names like GRU and LSTM, but the idea is the same.",
+  "GraphRNN uses two of them. The node network runs along the outer list. For each new node, it passes its memory to the edge network. That one runs along the inner list, and says yes or no for each earlier node.",
+  "When it is finished, its memory goes back to the node network, for the next node. And if a new node gets no links at all, we stop. The graph is complete.",
+  "If the model always answered yes or no in the same way, it would make the same graph again and again. So it gives a chance instead: zero point nine for this edge, zero point four for the next, zero point seven for the third.",
+  "Then we roll the dice. With zero point nine, we usually get an edge, but not always. Roll again, and you get another graph from the same family.",
+  "How does it learn? We know the real graphs, so we know every correct answer. This is the cross entropy loss, for yes and no questions. If there is an edge, only the first part counts. The chance should be close to one. If there is no edge, only the second part counts. The chance should be close to zero.",
+  "A true edge, with a chance of zero point nine: the loss is zero point one one. No edge, but a chance of zero point four: zero point five one.",
+  "One more trick. During training, the next input is the true answer, and not the model's own guess. So one early mistake does not spoil the rest. It is called teacher forcing. And then the blame flows back through all the steps. That is back propagation through time.",
+  "Three things to remember. A graph becomes a list of nodes, and each node has a list of yes and no. One network runs over the nodes, and a second one over the edges. Use chances, not fixed answers, and train with the true answers."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "lesson": "11.1",
+ "title": "Reasoning in knowledge graphs",
+ "slide_starts": [
+  0,
+  1,
+  2,
+  4,
+  6,
+  8
+ ],
+ "segments": [
+  "In the last lessons, we asked for one missing fact. But people ask longer questions. Which proteins are linked to the side effects of this drug? To answer that, you need two steps, one after the other. That is reasoning.",
+  "There are three kinds of questions. One step: what does this drug cause? A path: which proteins are linked to what this drug causes? And a question with an and: which drug treats breast cancer, and also causes migraine?",
+  "If the graph were complete, this would be easy. Just walk. Start at the drug, and follow all the edges called causes. You reach the side effects.",
+  "From each side effect, follow all the edges called linked to. Where you end, there are your answers.",
+  "But we learned that most facts are missing. If this edge is not written down, the walk never gets there, and we lose an answer. We do not even notice!",
+  "Then fill in all the missing facts first? A model gives every possible fact some chance. Suddenly the graph is full of edges, and walking explodes. With a hundred choices at each step, three steps already make a million paths.",
+  "We need a way to answer directly, and fill the holes on the way, without writing every missing fact down. The idea: put every thing in a space, as a point. Put the question into the same space. Then the answers are simply the points close to the question.",
+  "These are called predictive queries. In the next two lessons, we see how to do that.",
+  "Three things to remember. Hard questions need several steps, or several conditions. Walking through the graph fails when facts are missing. It is better to put the question and all the things in one space, and look nearby."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

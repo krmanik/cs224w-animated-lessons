@@ -1,0 +1,43 @@
+{
+ "lesson": "17.3",
+ "title": "Cluster-GCN",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  5,
+  8,
+  10,
+  12
+ ],
+ "segments": [
+  "You must deliver letters in a whole country. You do not drive across the country for each letter. You finish one town, then the next one. In a town, all the houses are close together. Today, we train a graph neural network town by town.",
+  "Neighbor sampling has a weakness. Two nodes that share friends each build their own tree. So the shared friends are computed twice. In a large batch, the same work is done again and again.",
+  "If we could take all of them together, layer by layer, each node would be computed just once per layer, and everybody could use the result.",
+  "So we take a piece of the graph that fits on the fast chip, and train on this piece as if it was the full graph. But which piece?",
+  "Random nodes are bad. Most of their edges are cut, and some nodes are alone. A community is good. In lesson thirteen we saw that real graphs have dense groups. Inside a group, almost all the edges are still there. So messages can flow.",
+  "Now the method. Step one: a fast program cuts the graph into groups, like Louvain from lesson thirteen.",
+  "Step two: pick one group, load it, compute all its nodes layer by layer, and improve the weights. Then pick the next group.",
+  "But something is missing. The edges between the groups are never used. And each group is special. If one step sees only sports fans, and the next one only musicians, then the training jumps back and forth.",
+  "The better version fixes both. Cut the graph into many small groups. For each step, pick a few of them at random, and put them together. The edges between the picked groups come along too.",
+  "Now each step sees a good mix of nodes, and the training is steadier. Still, some edges are missing in each step, so the result is a good estimate, not the exact one.",
+  "Let us compare. We train one thousand nodes, with three layers, and each node has one hundred neighbors.",
+  "Neighbor sampling, keeping fifty: one thousand, times fifty, times fifty, times fifty. That is one hundred twenty five million. Cluster GCN: one thousand, times three layers, times one hundred. That is three hundred thousand. About four hundred times less! And one more layer costs only a little more.",
+  "Three things to remember. Cut the graph into groups that keep most of their edges inside. Load a few groups at a time, together with the edges between them. The work grows gently with more layers, and does not explode."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

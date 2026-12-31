@@ -1,0 +1,44 @@
+{
+ "lesson": "7.3",
+ "title": "Stacking layers of a GNN",
+ "slide_starts": [
+  0,
+  1,
+  3,
+  6,
+  8,
+  9,
+  11,
+  12
+ ],
+ "segments": [
+  "In image recognition, more layers usually help. Some networks have more than a hundred. For graphs, two or three are often enough. Why is that? And what if we do need more?",
+  "Every layer lets a node hear one step further. With one layer, it hears its direct neighbors. With two, their neighbors too. With three, in many real networks, it already hears almost everybody. The part of the graph that a node can hear is called its receptive field.",
+  "And two nodes hear more and more of the same crowd. In one example graph, two nodes share one neighbor after one layer. After two layers, they share about twenty nodes. After three, almost everybody.",
+  "Here is the danger. Give the left group the number one, and the right group the number zero. In each layer, every node takes the average of its neighbors and itself.",
+  "After three layers, you can still tell the two groups apart. After twenty layers, everybody holds almost the same number. The groups are gone.",
+  "This is called over smoothing. All the nodes heard the same crowd, so they all sound the same.",
+  "So be careful with layers. First ask: how far away is the information that I need? The diameter gives a hint. It is the longest of all the shortest ways in the graph. Then use just a few more steps than that, and no more.",
+  "Need more power? Make each layer stronger instead. The box inside a layer can be a small network of its own. Or add ordinary layers, before and after. Those look only at the node itself, so they do not smooth anything.",
+  "What if you really need many layers? Then add shortcuts, called skip connections. The layer does its usual work, and then we add the old numbers back. So early knowledge, from when the nodes still looked different, is never lost.",
+  "Why does it work so well? Look at three layers with shortcuts. At each layer, a signal can go through, or around. Two ways, times two ways, times two ways. That makes eight different paths. Some are deep, and some are shallow.",
+  "So you get a mix of eight networks, and training can lean on the ones that work best.",
+  "There is another kind of shortcut. Let the last step look at the results of every layer, not only the deepest one. Then each node can use what fits it best: the close view of layer one, or the wide view of layer three. This is called jumping knowledge.",
+  "Three things to remember. Each layer lets a node hear one step further. With too many layers, all the nodes sound the same. That is over smoothing. So use few layers, make each one stronger, and add shortcuts if you go deep."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

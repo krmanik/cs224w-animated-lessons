@@ -1,0 +1,51 @@
+{
+ "lesson": "5.2",
+ "title": "Relational and iterative classification",
+ "slide_starts": [
+  0,
+  1,
+  5,
+  7,
+  9,
+  13,
+  16
+ ],
+ "segments": [
+  "Some nodes have a label, and some do not. Today we meet two simple methods that ask the neighbors. The first one only averages. The second one also uses the facts about each node.",
+  "Method one is called relational classification. The number in a node is the chance that its label is one. Known nodes keep their label: zero, or one. Unknown nodes start in the middle, at zero point five.",
+  "Now visit the unknown nodes one by one, in any order. Take node three. Its neighbors have zero, zero, and zero point five. The average is zero point one seven.",
+  "Next, node four. Its neighbors have zero point one seven, zero point five, and one. The average is zero point five six. Then node five: zero point eight five.",
+  "Repeat, round after round. The numbers settle at zero point two four, zero point seven one, and zero point nine. Below one half means label zero. Above one half means label one.",
+  "In symbols: the chance that node v has label one is the sum of the same chances, over all its neighbors, divided by how many neighbors there are. If the edges have weights, strong ties count more.",
+  "Two weak points. It may never settle. And it ignores everything we know about the nodes themselves.",
+  "And if the edges have weights? The formula changes only a little. Multiply the chance of each neighbor by the weight of the edge, A sub v u. Then divide by the sum of the weights, instead of the number of neighbors.",
+  "Say one neighbor has a chance of one, and a strong tie, with weight three. Another one has zero, with weight one. A plain average gives one half. The weighted one gives three divided by four: zero point seven five. The strong tie wins.",
+  "Method two is called iterative classification. It trains two classifiers. A classifier is a model that picks a label.",
+  "The first one, phi one, sees only the facts about the node. For a web page, that is its words.",
+  "The second one, phi two, sees the facts, and also a summary of the labels around the node, called z.",
+  "The summary can be very simple. For example, count the labels: two neighbors with label zero, one with label one. Or take the most common label. Or say how many different labels there are.",
+  "First, both classifiers are trained on pages with known labels. Then they run on the new pages, like this. First, phi one guesses every page from its words. One page is wrong. Its words sound like sport, but it is about news.",
+  "Now each page counts the labels around it. Phi two looks again, at the words and the neighbors together. All the neighbors say news. So the page changes its mind.",
+  "Its neighbors now see a new label, so we go around again. Stop when nothing changes, or after a fixed number of rounds.",
+  "Three things to remember. Relational classification: every unknown node takes the average of its neighbors, again and again. Iterative classification: one classifier for the facts, and a second one that also sees the neighbors. Neither one is guaranteed to settle, so we set a limit on the number of rounds."
+ ],
+ "speakers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}
