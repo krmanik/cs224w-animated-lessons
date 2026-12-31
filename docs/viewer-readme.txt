@@ -35,24 +35,6 @@ This script was tested with Kokoro and with a stand-in for Qwen TTS, not with th
 real Qwen model, because the machine that built it could not download that model.
 
 
-VOICE IT WITH YOUR OWN TTS SERVER
----------------------------------
-If a server on your computer already makes speech, the script can send it every line.
-This needs only numpy and soundfile.
-
-1. Start your server. The script expects it at http://127.0.0.1:8000/tts
-   (another address: add --server http://127.0.0.1:9000/speak).
-2. Try one lesson:      python make_voice.py --engine server --lessons 1.1
-3. Open index.html again and pick "My TTS server" in the Voice menu.
-4. Voice all of them:   python make_voice.py --engine server
-   You can stop at any time, also the server. The same command carries on.
-
-It sends JSON with "text" and "take" (a new take asks for a new reading), and expects
-a wav back. To choose the voice, set TEACHER_AUDIO and TEACHER_TEXT in make_voice.py.
-For a second voice for Dot, set DOT_AUDIO and DOT_TEXT. Without them, both use the
-voice of the server. This part was tested with a stand-in server, not with a real model.
-
-
 AUDIO YOU MADE ANOTHER WAY
 --------------------------
 Read the text in narration/1.1.json. Each entry in "segments" is one point.

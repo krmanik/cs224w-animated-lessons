@@ -3,7 +3,7 @@
 
   python make_voice.py --lessons 1.1            one lesson, to try it
   python make_voice.py                          every lesson (safe to stop and run again)
-  python make_voice.py --engine server          send each line to your own TTS server
+  python make_voice.py --engine qwen            use optional Qwen TTS
   python make_voice.py --engine files           use audio you made yourself (see the guide)
 
 Each point of a lesson is voiced on its own, so the reveals are timed to the real
@@ -25,19 +25,8 @@ BATCH = 4  # points voiced at once; use 1 if you run out of memory
 CLONE_AUDIO = ""  # a short clean recording, e.g. "me.wav"
 CLONE_TEXT = ""  # exactly what is said in it
 
-# ---------- for --engine server: a TTS server that is already running ----------
-# It gets one line at a time: POST {"text", "take", and "ref_audio" and "ref_text" if you set them}. It answers with a wav.
-SERVER = "http://127.0.0.1:8000/tts"
-# The voice to copy: a path on the computer where the server runs, and exactly what is said in it.
-# Leave both empty to use the voice that the server uses by itself.
-TEACHER_AUDIO = ""
-TEACHER_TEXT = ""
-# A second voice for Dot, the cartoon guide who asks questions. Empty: Dot speaks with the voice of the teacher.
-DOT_AUDIO = ""
-DOT_TEXT = ""
-SERVER_TIMEOUT = 900  # seconds to wait for one line
 # ---------------------------------------------------------------
-import argparse, io, json, re, sys, time, urllib.error, urllib.request
+import argparse, json, re, sys, time
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -99,90 +88,6 @@ def kokoro():
 
     def go(texts, who):
         out = [k.create(t, voice="am_puck" if w else "af_heart", speed=1.0, lang="en-us") for t, w in zip(texts, who)]
-        return [o[0] for o in out], out[0][1]
-
-    return go
-
-
-def odd_length(x, sr, text, known):
-    """
-    Speech runs at about 15 letters a second, and one voice keeps its pace. Much faster than its other lines means
-    that a part is missing, and much slower that it rambles. known: the pace of the lines that were fine.
-    """
-    pace = len(text) / max(0.1, len(trim(x, sr)) / sr)
-    usual = sorted(known)[len(known) // 2] if len(known) > 4 else 0
-    if len(text) > 40 and pace > (usual * 1.35 or 28):
-        return "too short"
-    if pace < (usual or 15) / 3 and len(text) / max(0.1, pace) > 6:
-        return "too long"
-    if len(text) > 40:
-        known.append(pace)
-    return ""
-
-
-def server_voice(who):
-    """The reference clip and its text for this speaker. Empty means: whatever the server uses by itself."""
-    if who and DOT_AUDIO:
-        return DOT_AUDIO, DOT_TEXT
-    return TEACHER_AUDIO, TEACHER_TEXT
-
-
-def server():
-    """One line at a time to a server that is already running. It may be slow, and it may be restarted in between."""
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # a local server needs no proxy
-    first_take = int(time.time()) if ARGS.redo else 0  # a server that remembers lines needs a new number to read again
-
-    def ask(text, who, take):
-        body = {"text": text, "take": take}
-        audio, said = server_voice(who)
-        if audio:
-            body.update(ref_audio=audio, ref_text=said)
-        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
-        for attempt in range(1, 31):
-            request = urllib.request.Request(ARGS.server, data=data, headers={"Content-Type": "application/json"})
-            try:
-                with opener.open(request, timeout=SERVER_TIMEOUT) as answer:
-                    wav = answer.read()
-                x, sr = sf.read(io.BytesIO(wav), dtype="float32")
-                if not len(x):
-                    raise ValueError("the sound is empty")
-                return (x.mean(axis=1) if x.ndim > 1 else x), sr
-            except urllib.error.HTTPError as e:
-                why = e.read().decode("utf-8", "replace")[:300]
-                if e.code < 500 or attempt >= 3:  # asking again would not help
-                    sys.exit(f"The server refused a line ({e.code}): {why}\nThe line was: {text[:80]}")
-                print(f"  the server had a problem ({why[:100]}), trying again", flush=True)
-                time.sleep(2)
-            except (OSError, ValueError, RuntimeError) as e:  # not running, restarted, cut off, or not a wav
-                if attempt == 1:
-                    print(f"  no answer from {ARGS.server} ({e}). Trying again for about five minutes", flush=True)
-                time.sleep(10)
-        sys.exit(f"No answer from {ARGS.server}. Start the server and run the same command: it carries on from here.")
-
-    paces = {}
-
-    def line(text, who):
-        known = paces.setdefault(server_voice(who)[0], [])
-        for take in (first_take, first_take + 1):
-            x, sr = ask(text, who, take)
-            odd = odd_length(x, sr, text, known)
-            if not odd:
-                return x, sr
-        # Some servers split a long line and send only the first piece. Sentence by sentence, nothing can get lost.
-        print(f"  {odd}, so this line goes sentence by sentence: {text[:60]}", flush=True)
-        parts = []
-        for one in re.split(r"(?<=[.!?:])\s+", text):
-            for take in (first_take, first_take + 1, first_take + 2):
-                x, sr = ask(one, who, take)
-                if not odd_length(x, sr, one, known):
-                    break
-            else:
-                print(f"    please listen to this one: {one[:80]}", flush=True)
-            parts += [trim(x, sr), np.zeros(int(sr * 0.25), dtype=np.float32)]
-        return np.concatenate(parts[:-1]), sr
-
-    def go(texts, who):
-        out = [line(t, w) for t, w in zip(texts, who)]
         return [o[0] for o in out], out[0][1]
 
     return go
@@ -296,21 +201,20 @@ def pick(ids, want):
 def main():
     global ARGS
     ap = argparse.ArgumentParser()
-    ap.add_argument("--engine", choices=["qwen", "server", "files", "kokoro"], default="qwen")
+    ap.add_argument("--engine", choices=["qwen", "files", "kokoro"], default="kokoro")
     ap.add_argument("--lessons", nargs="*", help="for example 1.1 or 3 or 2.1-4.4")
     ap.add_argument("--name", default=None)
     ap.add_argument("--label", default=None)
     ap.add_argument("--from", dest="src", type=Path, default=HERE / "my_audio")
-    ap.add_argument("--server", default=SERVER, help="address of your TTS server, for --engine server")
     ap.add_argument("--redo", action="store_true", help="voice again even if it was done before")
     ap.add_argument("--kokoro", type=Path, default=Path("."), help="folder with the two Kokoro model files")
     ARGS = ap.parse_args()
-    name = ARGS.name or {"qwen": NAME, "server": "server", "files": "mine", "kokoro": "kokoro"}[ARGS.engine]
+    name = ARGS.name or {"qwen": NAME, "files": "mine", "kokoro": "kokoro"}[ARGS.engine]
     label = (
         ARGS.label
-        or {"qwen": LABEL, "server": "My TTS server", "files": "My audio", "kokoro": "Kokoro"}[ARGS.engine]
+        or {"qwen": LABEL, "files": "My audio", "kokoro": "Kokoro"}[ARGS.engine]
     )
-    batch = 1 if ARGS.engine == "server" else BATCH  # one at a time, so that a stop never costs more than one line
+    batch = BATCH
     key = lambda s: [int(q) for q in s.split(".")]
     ids = pick(sorted((p.stem for p in (ROOT / "narration").glob("*.json")), key=key), ARGS.lessons)
     table = {k: v for k, v in json.loads((HERE / "pronounce.json").read_text(encoding="utf-8")).items() if k[0] != "_"}
@@ -342,15 +246,13 @@ def main():
             files = [pd / f"{i + 1:02d}.wav" for i in range(len(segs))]
             said = [speakable(letter_a(s) if ARGS.engine == "kokoro" else s, table) for s in segs]
             key = [f"{w}:{s}" for w, s in zip(who, said)]
-            if ARGS.engine == "server":  # another reference clip means another voice, so voice those lines again
-                key = [f"{server_voice(w)[0]}:{k}" for w, k in zip(who, key)]
             mark = pd / "text.json"
             old = json.loads(mark.read_text(encoding="utf-8")) if mark.exists() else []
             todo = [
                 i for i in range(len(segs)) if ARGS.redo or not files[i].exists() or i >= len(old) or old[i] != key[i]
             ]
             if todo and speak is None:
-                speak = {"qwen": qwen, "server": server, "kokoro": kokoro}[ARGS.engine]()
+                speak = {"qwen": qwen, "kokoro": kokoro}[ARGS.engine]()
             for b in range(0, len(todo), batch):
                 idx = todo[b : b + batch]
                 wavs, sr = speak([said[i] for i in idx], [who[i] for i in idx])

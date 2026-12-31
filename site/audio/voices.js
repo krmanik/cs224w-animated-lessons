@@ -1,1 +1,1 @@
-window.VOICES=["server", "kokoro"];
+window.VOICES=["kokoro"];

@@ -13,7 +13,7 @@ The original lectures run 22 hours and 23 minutes. These lessons run 3 hours and
 - **New words stand out.** When the voice introduces a concept, its name appears on a small chip at the bottom of the picture.
 - **A real player.** Full screen, speed, captions, a list of the new words and symbols, scene marks, keyboard shortcuts and a phone layout. It remembers where you stopped.
 - **Works offline.** No server, no account and no tracking. Open one file and press play.
-- **Any voice.** A Kokoro voice is included. A script can voice everything again with Qwen TTS, with a speech server on your own computer, or with your own recordings.
+- **Any voice.** Kokoro is included and is the default. The script can also use optional Qwen TTS or your own recordings.
 
 ![Six moments from the lessons: a formula, one layer by hand, attention, boxes, a Kronecker graph and nested communities](docs/images/lessons.png)
 
@@ -79,10 +79,10 @@ A lesson is one file. It holds the spoken text, the formulas and the drawing cod
 ## Change the voice
 
 ```sh
-python voice/make_voice.py --lessons 1.1
+python voice/make_voice.py --engine kokoro --lessons 1.1
 ```
 
-This voices one lesson with Qwen TTS, then lists the new voice in the player's settings. [Voices](docs/voices.md) covers the setup, your own TTS server, Kokoro, cloned voices and your own recordings.
+This voices one lesson with Kokoro, then lists the voice in the player's settings. [Voices](docs/voices.md) covers Kokoro, optional Qwen TTS and your own recordings.
 
 ## Project layout
 
@@ -116,7 +116,7 @@ Each picture depends only on the time. The player asks the engine to draw the le
 ## Known limits
 
 - The player is tested in a simulated page, not in real browsers or on real phones.
-- The Qwen part of the voice script is written against the `qwen-tts` 0.1.1 package. It has only run with a stand-in for the model. The part for your own TTS server was tested with a small stand-in server.
+- Qwen TTS support is kept as an optional engine; Kokoro is the default and included voice.
 - The lessons follow the slides, so things that were only said aloud in the videos may be missing.
 - The lessons are short on purpose. They don't replace the lectures, the proofs or the assignments.
 - The math checks cover the numbers in the worked examples, not every sentence.
