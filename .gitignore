@@ -1,0 +1,26 @@
+# packages and packed copies
+node_modules/
+dist/
+
+# voice work files: one sound per spoken line, and recordings of your own
+site/audio/*/parts/
+voice/my_audio/
+
+# model files, far too big for GitHub
+*.onnx
+voices-v*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors and systems
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

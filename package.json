@@ -1,0 +1,23 @@
+{
+  "name": "cs224w-animated-lessons",
+  "version": "1.0.0",
+  "description": "60 short animated, narrated lessons that explain Stanford's CS224W, Machine Learning with Graphs. Unofficial.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/player.mjs 1.1 1.2 4.1 19.3",
+    "test:layout": "node tests/layout.mjs",
+    "test:motion": "node tests/motion.mjs 1.1 && node tests/motion.mjs 4.1",
+    "pack": "node scripts/pack.mjs",
+    "all": "npm run build && npm test && npm run pack"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "jsdom": "^31.3.0",
+    "mathjax-full": "^3.2.2"
+  }
+}

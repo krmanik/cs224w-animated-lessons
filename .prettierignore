@@ -1,0 +1,9 @@
+node_modules/
+dist/
+site/lessons/
+site/narration/
+site/audio/
+site/course.js
+package-lock.json
+lessons/course.json
+voice/pronounce.json

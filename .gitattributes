@@ -1,0 +1,14 @@
+# same line endings on every system
+* text=auto eol=lf
+
+*.mp3 binary
+*.png binary
+*.gif binary
+*.ttf binary
+*.woff2 binary
+
+# written by "npm run build": left out of diffs and of GitHub's language count
+site/lessons/** linguist-generated
+site/narration/** linguist-generated
+site/course.js linguist-generated
+site/audio/** linguist-generated
