@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CS224W quick lessons</title>
+    <meta
+      name="description"
+      content="Short animated lessons on machine learning with graphs, one per lecture video, for people with basic math. Colorful scenes tell the story, formula cards explain every symbol with small worked examples, and a cartoon guide called Dot asks beginner questions. Narrated, with captions, speed, a symbol list and saved progress. Also: graph neural networks course, PageRank explained, animated lecture summaries."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="stylesheet" href="assets/player.css" />
+  </head>
+  <body>
+    <nav id="list" aria-label="Lessons">
+      <div id="listin">
+        <header>
+          <h1>Machine learning with graphs</h1>
+          <button id="listx" class="ib" aria-label="Close the lesson list" data-i="x"></button>
+          <p id="prog"></p>
+          <div id="done"><i></i></div>
+        </header>
+        <div id="items"></div>
+      </div>
+    </nav>
+    <div id="scrim" hidden></div>
+    <main>
+      <div id="top">
+        <button id="menu" class="ib tipb" aria-controls="list" aria-label="Hide the lesson list" data-i="side"></button>
+        <h2 id="ttl"></h2>
+        <a id="orig" target="_blank" rel="noopener"></a>
+      </div>
+      <div id="box">
+        <section id="player" aria-label="Lesson player">
+          <div id="stage">
+            <canvas
+              id="cv"
+              role="img"
+              aria-label="Animated picture for this lesson. The narration is in the captions."
+            ></canvas>
+            <div id="flash" aria-hidden="true"></div>
+            <button id="big" aria-label="Play lesson" data-i="play"></button>
+            <div id="toast" role="status" hidden><span></span><button id="over0">Start over</button></div>
+            <div id="end" hidden>
+              <div id="endin">
+                <p id="endt">Lesson done</p>
+                <h3 id="endn"></h3>
+                <div class="row">
+                  <button id="endgo" class="go">
+                    <svg id="ring" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" />
+                      <circle id="ringv" cx="18" cy="18" r="15" pathLength="100" /></svg
+                    ><span></span></button
+                  ><button id="endno">Cancel</button
+                  ><button id="endre"><span data-i="replay"></span>Watch again</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="otop">
+            <button id="menu2" class="ib" aria-controls="list" aria-label="Show the lesson list" data-i="side"></button
+            ><span id="ttl2"></span>
+          </div>
+          <div id="bar">
+            <div id="seek">
+              <output id="now" class="t">0:00</output>
+              <div
+                id="track"
+                role="slider"
+                tabindex="0"
+                aria-label="Position in the lesson"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="segs"></div>
+                <i id="knob"></i>
+              </div>
+              <output id="tot" class="t">0:00</output>
+            </div>
+            <div id="tip" hidden><canvas id="tipc" width="352" height="198"></canvas><b></b><span></span></div>
+            <div id="ctl">
+              <button id="play" class="ib" data-i="play" aria-label="Play" data-tip="Play (space)"></button>
+              <button
+                id="b10"
+                class="ib"
+                data-i="back"
+                aria-label="Back 10 seconds"
+                data-tip="Back 10 seconds (←)"
+              ></button>
+              <button
+                id="f10"
+                class="ib"
+                data-i="fwd"
+                aria-label="Forward 10 seconds"
+                data-tip="Forward 10 seconds (→)"
+              ></button>
+              <button
+                id="prevl"
+                class="ib w"
+                data-i="prev"
+                aria-label="Previous lesson"
+                data-tip="Previous lesson (P)"
+              ></button>
+              <button
+                id="nextl"
+                class="ib w"
+                data-i="next"
+                aria-label="Next lesson"
+                data-tip="Next lesson (N)"
+              ></button>
+              <span id="vol" class="w"
+                ><button id="mute" class="ib" data-i="vol" aria-label="Mute" data-tip="Mute (M)"></button
+                ><input id="volr" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"
+              /></span>
+              <span class="sp"></span>
+              <button
+                id="caps"
+                class="ib"
+                data-i="cc"
+                aria-pressed="true"
+                aria-label="Captions"
+                data-tip="Captions (C)"
+              ></button>
+              <button
+                id="sym"
+                class="ib"
+                data-i="sym"
+                aria-expanded="false"
+                aria-controls="symbox"
+                aria-label="Words and symbols in this lesson"
+                data-tip="Words and symbols (S)"
+              ></button>
+              <button
+                id="set"
+                class="ib"
+                data-i="set"
+                aria-expanded="false"
+                aria-controls="pop"
+                aria-label="Settings"
+                data-tip="Settings"
+              ></button>
+              <button
+                id="wide"
+                class="ib w"
+                data-i="wide"
+                aria-pressed="false"
+                aria-label="Fill the page"
+                data-tip="Fill the page (E)"
+              ></button>
+              <button
+                id="full"
+                class="ib"
+                data-i="full"
+                aria-pressed="false"
+                aria-label="Full screen"
+                data-tip="Full screen (F)"
+              ></button>
+            </div>
+            <div id="pop" role="group" aria-label="Settings" hidden>
+              <div class="set">
+                <span>Speed</span>
+                <div id="speeds" role="group" aria-label="Speed"></div>
+              </div>
+              <label class="set" id="vw"
+                ><span>Voice</span
+                ><select id="voice"></select
+              ></label>
+              <label class="set"
+                ><span>Go on to the next lesson</span><input type="checkbox" id="auto" checked
+              /></label>
+              <div class="set n">
+                <span>Lesson</span>
+                <div><button id="prevm">Previous</button><button id="nextm">Next</button></div>
+              </div>
+              <div class="set n"><span>Fill the page</span><button id="widem">Open</button></div>
+              <p id="keys">
+                <b>Keys:</b> space play, ← → 10 seconds, shift with ← → one sentence, F full screen, E fill the page, B
+                lesson list, C captions, S words and symbols, M mute
+              </p>
+            </div>
+          </div>
+          <p id="cap"></p>
+          <p id="turn" hidden>
+            <span>Turn your phone sideways for a bigger picture.</span
+            ><button id="turnx" class="ib" aria-label="Hide this tip" data-i="x"></button>
+          </p>
+          <aside id="symbox" aria-label="Words and symbols in this lesson" hidden>
+            <header>
+              <h3>Words and symbols</h3>
+              <button id="symx" class="ib" aria-label="Close the list of words and symbols" data-i="x"></button>
+            </header>
+            <h4 id="wordh">New words in this lesson</h4>
+            <ul id="wordlist"></ul>
+            <h4 id="symh">Symbols in the formulas</h4>
+            <ul id="symlist"></ul>
+          </aside>
+        </section>
+      </div>
+    </main>
+    <audio id="au" preload="auto"></audio>
+    <script src="course.js"></script>
+    <script src="audio/voices.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/studio.js"></script>
+    <script src="assets/player.js"></script>
+  </body>
+</html>
