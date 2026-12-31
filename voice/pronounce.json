@@ -1,0 +1,14 @@
+{
+ "_note": "Said this way by the voice only. The captions keep the normal spelling. Left side is a whole word, case matters.",
+ "GNNs": "G N Ns", "GNN": "G N N", "GCN": "G C N", "GAT": "G A T", "GIN": "gin", "MLP": "M L P", "MLPs": "M L Ps",
+ "GraphSAGE": "Graph Sage", "node2vec": "node to vec", "Node2vec": "Node to vec", "DeepWalk": "Deep Walk", "word2vec": "word to vec",
+ "PageRank": "Page Rank", "ReLU": "ray loo", "SGD": "S G D", "RNN": "R N N", "RNNs": "R N Ns", "CNN": "C N N",
+ "TransE": "Trans E", "TransR": "Trans R", "DistMult": "Dist Mult", "ComplEx": "complex", "RotatE": "Rotate E", "Query2box": "Query to box",
+ "RGCN": "R G C N", "GraphRNN": "Graph R N N", "GCPN": "G C P N", "BigCLAM": "Big Clam", "Louvain": "Loo-van", "Leiden": "Lye-den",
+ "Erdős": "Air-dish", "Rényi": "Rain-yee", "Weisfeiler": "Vice-filer", "Lehman": "Lay-man", "Adamic": "Adamic", "Adar": "Ah-dar",
+ "Katz": "Cats", "Jaccard": "Jah-card", "SPMiner": "S P Miner", "SubGNN": "Sub G N N", "DiffPool": "Diff Pool", "GraphGym": "Graph Gym",
+ "ID-GNN": "I D G N N", "ROC": "R O C", "AUC": "A U C", "BFS": "B F S", "DFS": "D F S", "EMD": "E M D", "MMD": "M M D", "WL": "W L",
+ "Decagon": "Decagon", "COVID": "Covid", "OGB": "O G B", "softmax": "soft max", "Kronecker": "Kro-necker",
+  "GRU": "G R U", "LSTM": "L S T M", "PReLU": "P ray loo", "DBpedia": "D B pedia", "YAGO": "Yah-go", "NELL": "Nell",
+  "Wikidata": "Wiki data", "Bourgain": "Boor-gan", "GraphCast": "Graph Cast", "Hadamard": "Ha-da-mar"
+}
