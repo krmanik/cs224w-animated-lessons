@@ -4,6 +4,8 @@
 
 The original lectures run 22 hours and 23 minutes. These lessons run 3 hours and 10 minutes. Each one takes a single video, keeps its main ideas, and draws them step by step for someone who knows basic math.
 
+**Watch online:** [krmanik.github.io/cs224w-animated-lessons](https://krmanik.github.io/cs224w-animated-lessons/).
+
 ![PageRank scores moving between three pages until they settle](docs/images/pagerank.gif)
 
 - **Pictures first.** Graphs, tables and charts move with the voice, so you see an idea while you hear it.
@@ -32,7 +34,7 @@ That's all. There is nothing to install or build. The [list of lessons](docs/les
 | N, P           | next or previous lesson | C   | captions                     |
 | M              | mute                    | S   | words and symbols            |
 
-**Put it online:** the `dist` folder is a plain static website, so any web host can serve it. The GitHub Actions workflow builds and packs the site, then deploys `dist` to GitHub Pages whenever you push to `main`. In your repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow run shows the published URL.
+**Put it online:** the `dist` folder is a plain static website, so any web host can serve it. The GitHub Actions workflow builds and packs the site, then deploys `dist` to GitHub Pages whenever you push to `main`. In your repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
 ## Build
 
